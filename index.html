@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>KTH 秘密恋人模拟器 · Secret Lover OS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -16,14 +16,14 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Noto Sans SC", sans-serif;
       background: radial-gradient(circle at 50% 15%, #23252f 0%, #090a0f 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -32,13 +32,14 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* 锁定手机可视高度与正常宽度，防止越聊越往下延伸 */
     .iphone-shell {
       width: 100vw;
-      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 100dvh;
       max-width: 414px;
       position: relative;
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden;
       background-color: #000000;
       display: flex;
       flex-direction: column;
@@ -46,11 +47,24 @@
     }
     @media (min-width: 440px) {
       .iphone-shell {
-        min-height: 820px;
+        height: 844px;
         max-height: 92dvh;
         border-radius: 46px;
         border: 7px solid #1d1d1f;
       }
+    }
+    /* 放宽聊天气泡最大宽度，避免短句/中句不必要的提前换行 */
+    .kkt-bubble-kth {
+      max-width: min(82%, 275px);
+      width: fit-content;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .kkt-bubble-me {
+      max-width: min(80%, 265px);
+      width: fit-content;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .kkt-bg {
       background-color: #ABC1D1;
@@ -108,7 +122,7 @@
 
 <div id="iphone" class="iphone-shell text-white">
   <!-- 顶部 iOS 状态栏 + 灵动岛 -->
-  <div id="status-bar" class="relative z-40 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight transition-colors duration-200 text-white">
+  <div id="status-bar" class="relative z-40 shrink-0 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight transition-colors duration-200 text-white">
     <div class="flex items-center gap-1">
       <span id="status-clock">0:14</span>
       <span class="text-[11px] opacity-85">🌙</span>
@@ -129,7 +143,7 @@
   </div>
 
   <!-- 子 App 顶部返回主屏幕胶囊栏 -->
-  <div id="subapp-topbar" class="hidden relative z-30 px-4 pt-1 pb-1.5 flex items-center justify-between">
+  <div id="subapp-topbar" class="hidden relative z-30 shrink-0 px-4 pt-1 pb-1.5 flex items-center justify-between">
     <button onclick="goHome()" class="bg-[#007AFF] active:bg-blue-600 text-white text-[12px] font-semibold px-3 py-1 rounded-full shadow flex items-center gap-0.5 transition">
       <span>‹</span> <span>主屏幕</span>
     </button>
@@ -153,8 +167,8 @@
     </div>
   </div>
 
-  <!-- 主视口 -->
-  <div id="screen-viewport" class="flex-1 relative overflow-y-auto no-scrollbar flex flex-col"></div>
+  <!-- 主视口：严格限制在 flex-1 min-h-0 内滚动，不撑破手机高度 -->
+  <div id="screen-viewport" class="flex-1 min-h-0 relative overflow-y-auto no-scrollbar flex flex-col"></div>
 
   <!-- 全屏语音来电覆盖层 -->
   <div id="voice-call-overlay" class="hidden absolute inset-0 z-50 bg-gradient-to-b from-[#1e2430] via-[#12151d] to-[#08090d] flex flex-col justify-between p-7 text-white">
@@ -295,7 +309,7 @@
   </div>
 
   <!-- 底部 iOS Home 指示条 -->
-  <div onclick="handleHomeIndicatorTap()" class="relative z-40 py-2 flex justify-center bg-transparent cursor-pointer">
+  <div onclick="handleHomeIndicatorTap()" class="relative z-40 shrink-0 py-2 flex justify-center bg-transparent cursor-pointer">
     <div class="w-32 h-1 bg-white/75 rounded-full shadow"></div>
   </div>
 </div>
@@ -303,7 +317,7 @@
 <script>
 /**
  * ============================================================================
- * 1. 图片槽位映射与破图自动降级处理（杜绝小问號方塊）
+ * 1. 图片槽位映射与破图自动降级处理
  * ============================================================================
  */
 function handleMediaFallback(imgEl, badgeText = '') {
@@ -517,7 +531,7 @@ function buildInitial105Tweets() {
  * 4. 全局持久化存档与初始状态
  * ============================================================================
  */
-const STORAGE_KEY = 'kth_secret_lover_os_fixed_v1';
+const STORAGE_KEY = 'kth_secret_lover_os_fixed_v2';
 
 const DEFAULT_STATE = {
   isLocked: true,
@@ -608,7 +622,7 @@ let state = loadSavedState();
 
 function loadSavedState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('kth_secret_lover_os_fixed_v1');
     if (raw) {
       const parsed = JSON.parse(raw);
       const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -785,7 +799,7 @@ function renderCurrentScreen() {
 
   if (state.isLocked) {
     subTopbar.classList.add('hidden');
-    statusBar.className = 'relative z-40 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-white bg-black';
+    statusBar.className = 'relative z-40 shrink-0 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-white bg-black';
     renderLockScreen(viewport);
     return;
   }
@@ -795,7 +809,7 @@ function renderCurrentScreen() {
 
 function renderLockScreen(container) {
   container.innerHTML = `
-    <div class="relative flex-1 bg-black flex flex-col justify-between overflow-y-auto no-scrollbar select-none">
+    <div class="relative flex-1 min-h-0 bg-black flex flex-col justify-between overflow-y-auto no-scrollbar select-none">
       <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
         <img src="${state.images.lockWallpaper}" class="w-full h-[64%] object-cover opacity-95" alt="Lockscreen" onerror="handleMediaFallback(this)" />
         <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black"></div>
@@ -848,7 +862,7 @@ function openPasscodeScreen(targetAfterUnlock = 'home') {
   ];
 
   viewport.innerHTML = `
-    <div class="relative flex-1 bg-[#141418] flex flex-col justify-between py-10 px-8 select-none overflow-hidden">
+    <div class="relative flex-1 min-h-0 bg-[#141418] flex flex-col justify-between py-10 px-8 select-none overflow-hidden">
       <img src="${state.images.lockWallpaper}" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110 pointer-events-none" onerror="handleMediaFallback(this)" />
 
       <div class="relative z-10 text-center mt-4">
@@ -996,7 +1010,7 @@ async function pushKthSecretMessage(triggerPrompt, scenario) {
 
 /**
  * ============================================================================
- * 7. 主屏幕与各款完整原生 App 渲染（已修正左上角小工具排版与破图容错）
+ * 7. 主屏幕与各款完整原生 App 渲染
  * ============================================================================
  */
 function openApp(appId) {
@@ -1009,7 +1023,7 @@ function openApp(appId) {
 
   if (appId === 'home') {
     subTopbar.classList.add('hidden');
-    statusBar.className = 'relative z-40 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-white';
+    statusBar.className = 'relative z-40 shrink-0 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-white';
     renderHomeScreen(viewport);
     return;
   }
@@ -1017,14 +1031,14 @@ function openApp(appId) {
   subTopbar.classList.remove('hidden');
   const darkApps = ['weverse', 'live', 'insta'];
   if (darkApps.includes(appId)) {
-    statusBar.className = 'relative z-40 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-white bg-black';
-    subTopbar.className = 'relative z-30 px-4 pt-1 pb-1.5 flex items-center justify-between bg-black text-white';
+    statusBar.className = 'relative z-40 shrink-0 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-white bg-black';
+    subTopbar.className = 'relative z-30 shrink-0 px-4 pt-1 pb-1.5 flex items-center justify-between bg-black text-white';
   } else if (appId === 'kkt') {
-    statusBar.className = 'relative z-40 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-gray-900 kkt-bg';
-    subTopbar.className = 'relative z-30 px-4 pt-1 pb-1.5 flex items-center justify-between kkt-bg text-gray-800';
+    statusBar.className = 'relative z-40 shrink-0 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-gray-900 kkt-bg';
+    subTopbar.className = 'relative z-30 shrink-0 px-4 pt-1 pb-1.5 flex items-center justify-between kkt-bg text-gray-800';
   } else {
-    statusBar.className = 'relative z-40 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-gray-900 bg-[#F2F2F7]';
-    subTopbar.className = 'relative z-30 px-4 pt-1 pb-1.5 flex items-center justify-between bg-[#F2F2F7] text-gray-700';
+    statusBar.className = 'relative z-40 shrink-0 flex items-center justify-between px-6 pt-3 pb-1.5 text-[13px] font-semibold tracking-tight text-gray-900 bg-[#F2F2F7]';
+    subTopbar.className = 'relative z-30 shrink-0 px-4 pt-1 pb-1.5 flex items-center justify-between bg-[#F2F2F7] text-gray-700';
   }
 
   switch (appId) {
@@ -1050,11 +1064,10 @@ function goHome() {
 
 function renderHomeScreen(container) {
   container.innerHTML = `
-    <div class="relative flex-1 flex flex-col justify-between px-5 pt-1 pb-3 overflow-y-auto no-scrollbar">
+    <div class="relative flex-1 min-h-0 flex flex-col justify-between px-5 pt-1 pb-3 overflow-y-auto no-scrollbar">
       <img src="${state.images.homeWallpaper}" class="absolute inset-0 w-full h-full object-cover brightness-75 pointer-events-none" alt="Wallpaper" onerror="handleMediaFallback(this)" />
       <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/75 pointer-events-none"></div>
 
-      <!-- 顶部双小工具：独立分行排版，彻底避免文字重叠 -->
       <div class="relative z-10 grid grid-cols-2 gap-3.5 mt-1">
         <div onclick="openApp('calendar')" class="relative h-40 rounded-[26px] overflow-hidden shadow-xl border border-white/15 bg-gradient-to-br from-[#2b2d42] to-[#11131a] cursor-pointer active:scale-95 transition">
           <img src="${state.images.countdownImg}" class="absolute inset-0 w-full h-full object-cover" alt="Countdown" onerror="handleMediaFallback(this)" />
@@ -1212,8 +1225,8 @@ let selectedCardIndex = 0;
 
 function renderWeverseApp(container) {
   container.innerHTML = `
-    <div class="flex-1 bg-black text-white flex flex-col overflow-hidden">
-      <div class="bg-gradient-to-b from-[#495248] via-[#6e746d] to-[#878a86] pt-2 pb-4 px-4 text-center relative">
+    <div class="flex-1 min-h-0 bg-black text-white flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-b from-[#495248] via-[#6e746d] to-[#878a86] pt-2 pb-4 px-4 text-center relative shrink-0">
         <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border-2 border-white/30 shadow-lg flex items-center justify-center bg-white/15">
           <img src="${state.images.kthAvatar}" class="w-full h-full object-cover" onerror="handleMediaFallback(this, 'V')" />
         </div>
@@ -1230,14 +1243,14 @@ function renderWeverseApp(container) {
         <button class="mt-2.5 px-7 py-1.5 rounded-full border border-white/60 text-xs font-semibold bg-white/10">✓ 关注</button>
       </div>
 
-      <div class="grid grid-cols-4 text-center text-xs font-bold bg-black border-b border-white/10">
+      <div class="grid grid-cols-4 text-center text-xs font-bold bg-black border-b border-white/10 shrink-0">
         <button onclick="setWvTab('posts')" class="py-2.5 ${wvActiveTab==='posts'?'text-white border-b-2 border-white':'text-gray-400'}">帖子</button>
         <button onclick="setWvTab('comments')" class="py-2.5 ${wvActiveTab==='comments'?'text-white border-b-2 border-white':'text-gray-400'}">评论</button>
         <button onclick="setWvTab('party')" class="py-2.5 ${wvActiveTab==='party'?'text-white border-b-2 border-white':'text-gray-400'}">Party</button>
         <button onclick="setWvTab('shop')" class="py-2.5 ${wvActiveTab==='shop'?'text-white border-b-2 border-white':'text-gray-400'}">Shop</button>
       </div>
 
-      <div id="wv-body" class="flex-1 overflow-y-auto no-scrollbar"></div>
+      <div id="wv-body" class="flex-1 min-h-0 overflow-y-auto no-scrollbar"></div>
     </div>
   `;
   renderWvTabBody();
@@ -1422,7 +1435,7 @@ let liveVideoObjectUrl = null;
 function renderLiveStreamApp(container) {
   clearInterval(liveStreamInterval);
   container.innerHTML = `
-    <div class="relative flex-1 bg-black flex flex-col justify-between overflow-hidden">
+    <div class="relative flex-1 min-h-0 bg-black flex flex-col justify-between overflow-hidden">
       <video id="live-video-player" class="hidden absolute inset-0 w-full h-full object-cover" playsinline loop autoplay muted></video>
       <img id="live-poster-img" src="${state.images.liveBg}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000" alt="V Live" onerror="handleMediaFallback(this)" />
       <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/85 pointer-events-none"></div>
@@ -1553,7 +1566,7 @@ function sendLiveComment() {
 
 /**
  * ----------------------------------------------------------------------------
- * App 2: KKT 秘密聊天室
+ * App 2: KKT 秘密聊天室（优化气泡宽度防止短句乱换行 + 锁死内部滚动）
  * ----------------------------------------------------------------------------
  */
 function renderKktApp(container) {
@@ -1561,8 +1574,8 @@ function renderKktApp(container) {
   persistState();
 
   container.innerHTML = `
-    <div class="flex-1 kkt-bg flex flex-col overflow-hidden text-gray-900">
-      <div class="px-4 py-2 flex items-center justify-between border-b border-black/5">
+    <div class="flex-1 min-h-0 kkt-bg flex flex-col overflow-hidden text-gray-900">
+      <div class="shrink-0 px-4 py-2 flex items-center justify-between border-b border-black/5">
         <div class="flex items-center gap-2">
           <button onclick="goHome()" class="text-lg font-bold">‹</button>
           <span class="font-bold text-base">kth</span>
@@ -1573,19 +1586,19 @@ function renderKktApp(container) {
         </div>
       </div>
 
-      <div id="kkt-chat-scroll" class="flex-1 overflow-y-auto no-scrollbar px-3.5 py-3 space-y-3"></div>
+      <div id="kkt-chat-scroll" class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-3.5 py-3 space-y-3"></div>
 
-      <div class="px-3 py-1.5 flex gap-1.5 overflow-x-auto no-scrollbar bg-white/45">
+      <div class="shrink-0 px-3 py-1.5 flex gap-1.5 overflow-x-auto no-scrollbar bg-white/45">
         <button onclick="quickKktSend('今天有点想听你说话')" class="shrink-0 bg-white/90 text-[11px] px-2.5 py-1 rounded-full shadow-sm">想听你说话</button>
         <button onclick="quickKktSend('今晚给我放首1950年代老爵士吧？')" class="shrink-0 bg-white/90 text-[11px] px-2.5 py-1 rounded-full shadow-sm">爵士老歌</button>
         <button onclick="quickKktSend('你的小盆栽今天长新叶子了吗？')" class="shrink-0 bg-white/90 text-[11px] px-2.5 py-1 rounded-full shadow-sm">问候식린이</button>
         <button onclick="openApp('photos')" class="shrink-0 bg-white/90 text-[11px] px-2.5 py-1 rounded-full shadow-sm">发照片</button>
       </div>
 
-      <div class="bg-white px-3 py-2.5 flex items-center gap-2">
-        <button onclick="openApp('photos')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 font-bold text-lg">+</button>
-        <input id="kkt-msg-input" type="text" placeholder="输入一条信息" class="flex-1 bg-gray-100 rounded-full px-4 py-2 text-xs text-gray-900 outline-none" onkeydown="if(event.key==='Enter') sendUserKkt()" />
-        <button onclick="sendUserKkt()" class="bg-[#FEE500] text-[#3C1E1E] font-bold text-xs px-3.5 py-2 rounded-full active:scale-95 transition">发送</button>
+      <div class="shrink-0 bg-white px-3 py-2.5 flex items-center gap-2">
+        <button onclick="openApp('photos')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 font-bold text-lg shrink-0">+</button>
+        <input id="kkt-msg-input" type="text" placeholder="输入一条信息" class="flex-1 min-w-0 bg-gray-100 rounded-full px-4 py-2 text-xs text-gray-900 outline-none" onkeydown="if(event.key==='Enter') sendUserKkt()" />
+        <button onclick="sendUserKkt()" class="bg-[#FEE500] text-[#3C1E1E] font-bold text-xs px-3.5 py-2 rounded-full active:scale-95 transition shrink-0">发送</button>
       </div>
     </div>
   `;
@@ -1599,8 +1612,8 @@ function renderKktChatList() {
     if (m.sender === 'me') {
       return `
         <div class="flex items-end justify-end gap-1.5">
-          <span class="text-[10px] text-gray-600">${m.time}</span>
-          <div class="bg-[#FEE500] text-gray-900 rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs max-w-[72%] shadow-sm leading-relaxed">
+          <span class="text-[10px] text-gray-600 shrink-0">${m.time}</span>
+          <div class="kkt-bubble-me bg-[#FEE500] text-gray-900 rounded-2xl rounded-tr-sm px-3.5 py-2 text-[13px] shadow-sm leading-[1.45]">
             ${m.img ? `<img src="${m.img}" class="rounded-xl mb-1.5 max-h-36 object-cover" onerror="handleMediaFallback(this)" />` : ''}
             ${m.text}
           </div>
@@ -1610,20 +1623,22 @@ function renderKktChatList() {
       return `
         <div class="flex items-start gap-2">
           <img src="${state.images.kthAvatar}" class="w-9 h-9 rounded-2xl object-cover shadow-sm shrink-0" onerror="handleMediaFallback(this)" />
-          <div>
+          <div class="min-w-0 flex-1">
             <span class="text-[11px] text-gray-700 font-medium block mb-0.5">kth</span>
             <div class="flex items-end gap-1.5">
-              <div class="bg-white text-gray-900 rounded-2xl rounded-tl-sm px-3.5 py-2 text-xs max-w-[75%] shadow-sm leading-relaxed">
+              <div class="kkt-bubble-kth bg-white text-gray-900 rounded-2xl rounded-tl-sm px-3.5 py-2 text-[13px] shadow-sm leading-[1.45]">
                 ${m.text}
               </div>
-              <span class="text-[10px] text-gray-600">${m.time}</span>
+              <span class="text-[10px] text-gray-600 shrink-0">${m.time}</span>
             </div>
           </div>
         </div>
       `;
     }
   }).join('');
-  box.scrollTop = box.scrollHeight;
+  requestAnimationFrame(() => {
+    box.scrollTop = box.scrollHeight;
+  });
 }
 
 function quickKktSend(txt) {
@@ -1679,10 +1694,10 @@ let showNewBannerPill = true;
 
 function renderTwitterApp(container) {
   container.innerHTML = `
-    <div class="relative flex-1 bg-white text-gray-900 flex flex-col overflow-hidden">
-      <div class="px-4 py-2 text-center font-bold text-base border-b border-gray-100">推特</div>
+    <div class="relative flex-1 min-h-0 bg-white text-gray-900 flex flex-col overflow-hidden">
+      <div class="px-4 py-2 text-center font-bold text-base border-b border-gray-100 shrink-0">推特</div>
 
-      <div class="grid grid-cols-2 text-center text-xs font-bold border-b border-gray-100">
+      <div class="grid grid-cols-2 text-center text-xs font-bold border-b border-gray-100 shrink-0">
         <button onclick="switchTwTab('forYou')" class="py-2.5 ${twTab==='forYou'?'text-black border-b-2 border-[#1D9BF0]':'text-gray-400'}">为你推荐</button>
         <button onclick="switchTwTab('mine')" class="py-2.5 ${twTab==='mine'?'text-black border-b-2 border-[#1D9BF0]':'text-gray-400'}">我的</button>
       </div>
@@ -1693,18 +1708,18 @@ function renderTwitterApp(container) {
         </button>
       ` : ''}
 
-      <div id="tw-feed" class="flex-1 overflow-y-auto no-scrollbar"></div>
+      <div id="tw-feed" class="flex-1 min-h-0 overflow-y-auto no-scrollbar"></div>
 
       <div id="tw-detail-drawer" class="hidden absolute inset-0 z-30 bg-white flex flex-col">
-        <div class="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
+        <div class="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between shrink-0">
           <button onclick="closeTweetDetail()" class="text-xs font-bold text-[#1D9BF0]">‹ 返回推文</button>
           <span class="text-xs font-bold">推文与评论区</span>
           <button onclick="generateTenCommentsSingleCall()" id="gen-10-comments-btn" class="bg-[#1D9BF0] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow active:scale-95 transition">
             一键生成10条评论(1次API)
           </button>
         </div>
-        <div id="tw-detail-content" class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3"></div>
-        <div class="p-2.5 border-t border-gray-100 flex gap-2 bg-gray-50">
+        <div id="tw-detail-content" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3.5 space-y-3"></div>
+        <div class="p-2.5 border-t border-gray-100 flex gap-2 bg-gray-50 shrink-0">
           <input id="tw-reply-input" type="text" placeholder="写下你的评论 (可顺便让10个账号集体回应)..." class="flex-1 bg-white border border-gray-200 rounded-full px-3.5 py-2 text-xs outline-none" onkeydown="if(event.key==='Enter') postUserCommentAndBatch()" />
           <button onclick="postUserCommentAndBatch()" class="bg-[#1D9BF0] text-white text-xs font-bold px-3.5 py-2 rounded-full">回复</button>
         </div>
@@ -1999,7 +2014,7 @@ function renderPhoneApp(container) {
   ];
 
   container.innerHTML = `
-    <div class="flex-1 bg-[#F2F2F7] text-gray-900 p-4 overflow-y-auto no-scrollbar space-y-3.5">
+    <div class="flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 overflow-y-auto no-scrollbar space-y-3.5">
       <h2 class="text-center font-bold text-base">通话</h2>
 
       <p class="text-[11px] text-gray-500 px-1">联系人</p>
@@ -2141,7 +2156,7 @@ function renderCalendarApp(container) {
   const purpleDots = [3, 5, 6, 12, 13, 15, 17, 19, 20, 22, 26, 27];
 
   container.innerHTML = `
-    <div class="flex-1 bg-white text-gray-900 px-4 pb-5 overflow-y-auto no-scrollbar">
+    <div class="flex-1 min-h-0 bg-white text-gray-900 px-4 pb-5 overflow-y-auto no-scrollbar">
       <div class="flex items-center justify-between py-2">
         <h2 class="text-2xl font-bold text-[#FF3B30]">‹ 2026年12月</h2>
         <button onclick="addSecretDateEvent()" class="text-xs bg-red-50 text-[#FF3B30] font-semibold px-3 py-1 rounded-full">+ 添加秘密约会</button>
@@ -2208,7 +2223,7 @@ function renderFlightApp(container) {
   ];
 
   container.innerHTML = `
-    <div class="flex-1 bg-[#F2F4F8] text-gray-900 overflow-y-auto no-scrollbar">
+    <div class="flex-1 min-h-0 bg-[#F2F4F8] text-gray-900 overflow-y-auto no-scrollbar">
       <div class="bg-[#0B1D3A] text-white p-4 rounded-b-3xl shadow-lg space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -2277,7 +2292,7 @@ let editingNoteIdx = null;
 
 function renderNotesApp(container) {
   container.innerHTML = `
-    <div class="relative flex-1 bg-[#F2F2F7] text-gray-900 p-4 overflow-y-auto no-scrollbar">
+    <div class="relative flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 overflow-y-auto no-scrollbar">
       <div class="flex items-center justify-between mb-3">
         <span class="text-[#007AFF] text-lg font-bold">‹</span>
         <h2 class="font-bold text-base">备忘录</h2>
@@ -2343,8 +2358,8 @@ function deleteCurrentNote() {
 
 function renderPhotosApp(container) {
   container.innerHTML = `
-    <div class="flex-1 bg-white text-gray-900 flex flex-col overflow-hidden">
-      <div class="px-4 py-2.5 flex items-center justify-between border-b border-gray-100">
+    <div class="flex-1 min-h-0 bg-white text-gray-900 flex flex-col overflow-hidden">
+      <div class="px-4 py-2.5 flex items-center justify-between border-b border-gray-100 shrink-0">
         <span class="text-[#007AFF] text-lg font-bold">‹</span>
         <h2 class="font-bold text-base">相册</h2>
         <label class="text-xs font-bold text-[#007AFF] cursor-pointer">
@@ -2353,7 +2368,7 @@ function renderPhotosApp(container) {
         </label>
       </div>
 
-      <div class="flex-1 overflow-y-auto no-scrollbar">
+      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar">
         <div class="grid grid-cols-3 gap-0.5">
           ${state.album.map((p, idx) => `
             <div onclick="sendAlbumPhotoToKth(${idx})" class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer group flex items-center justify-center">
@@ -2416,8 +2431,8 @@ function renderSafariApp(container) {
   ];
 
   container.innerHTML = `
-    <div class="flex-1 bg-[#F2F2F7] text-gray-900 p-4 flex flex-col justify-between overflow-hidden">
-      <div class="flex-1 overflow-y-auto no-scrollbar space-y-3.5">
+    <div class="flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 flex flex-col justify-between overflow-hidden">
+      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-3.5">
         <div id="safari-card" class="hidden bg-white rounded-2xl p-3.5 shadow-sm border border-blue-100 text-xs space-y-1"></div>
 
         <div>
@@ -2448,7 +2463,7 @@ function renderSafariApp(container) {
         </div>
       </div>
 
-      <div class="pt-2">
+      <div class="pt-2 shrink-0">
         <input type="text" placeholder="搜索或输入网站名称" class="w-full bg-white rounded-2xl px-4 py-2.5 text-xs text-center shadow-md outline-none border border-gray-200" onkeydown="if(event.key==='Enter') triggerSafariLookup(this.value)" />
       </div>
     </div>
@@ -2482,7 +2497,7 @@ function renderMusicApp(container) {
   const cur = builtInTracks[musicIndex] || builtInTracks[0];
 
   container.innerHTML = `
-    <div class="flex-1 bg-[#F2F2F7] text-gray-900 p-4 flex flex-col justify-between overflow-y-auto no-scrollbar">
+    <div class="flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 flex flex-col justify-between overflow-y-auto no-scrollbar">
       <div class="flex items-center justify-between">
         <span class="text-[#007AFF] text-lg font-bold">‹</span>
         <h2 class="font-bold text-base">音乐</h2>
@@ -2599,7 +2614,7 @@ function syncListenWithKth() {
 
 function renderWalletApp(container) {
   container.innerHTML = `
-    <div class="flex-1 bg-[#F2F2F7] text-gray-900 p-4 overflow-y-auto no-scrollbar space-y-4">
+    <div class="flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 overflow-y-auto no-scrollbar space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-2xl font-bold">钱包</h2>
         <button onclick="openApp('weverse'); setWvTab('shop')" class="text-xs bg-black text-white px-3 py-1 rounded-full font-semibold">去官咖刷卡 ›</button>
@@ -2646,7 +2661,7 @@ function renderWalletApp(container) {
 
 function renderInstaApp(container) {
   container.innerHTML = `
-    <div class="flex-1 bg-black text-white overflow-y-auto no-scrollbar">
+    <div class="flex-1 min-h-0 bg-black text-white overflow-y-auto no-scrollbar">
       <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between">
         <span class="font-bold text-base italic">Instagram</span>
         <span class="bg-[#28CD41]/20 text-[#28CD41] border border-[#28CD41]/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full">★ 仅挚友可见 (年年)</span>
@@ -2805,6 +2820,7 @@ function importSaveJson(input) {
 
 function resetSaveData() {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem('kth_secret_lover_os_fixed_v1');
   state = loadSavedState();
   persistState();
   refreshDynamicIsland();
