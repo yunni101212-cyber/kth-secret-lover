@@ -16,13 +16,14 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Noto Sans SC", sans-serif;
       background: radial-gradient(circle at 50% 15%, #23252f 0%, #090a0f 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -33,11 +34,11 @@
     }
     .iphone-shell {
       width: 100vw;
-      height: 100vh;
+      min-height: 100dvh;
       max-width: 414px;
-      max-height: 852px;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       background-color: #000000;
       display: flex;
       flex-direction: column;
@@ -45,7 +46,8 @@
     }
     @media (min-width: 440px) {
       .iphone-shell {
-        height: 92vh;
+        min-height: 820px;
+        max-height: 92dvh;
         border-radius: 46px;
         border: 7px solid #1d1d1f;
       }
@@ -152,7 +154,7 @@
   </div>
 
   <!-- 主视口 -->
-  <div id="screen-viewport" class="flex-1 relative overflow-hidden flex flex-col"></div>
+  <div id="screen-viewport" class="flex-1 relative overflow-y-auto no-scrollbar flex flex-col"></div>
 
   <!-- 全屏语音来电覆盖层 -->
   <div id="voice-call-overlay" class="hidden absolute inset-0 z-50 bg-gradient-to-b from-[#1e2430] via-[#12151d] to-[#08090d] flex flex-col justify-between p-7 text-white">
@@ -161,8 +163,8 @@
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
         <span>KakaoTalk 加密语音通话</span>
       </div>
-      <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-2 border-white/25 shadow-2xl mb-3">
-        <img id="call-avatar-img" src="" alt="kth" class="w-full h-full object-cover" />
+      <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-2 border-white/25 shadow-2xl mb-3 flex items-center justify-center bg-white/10">
+        <img id="call-avatar-img" src="" alt="kth" class="w-full h-full object-cover" onerror="handleMediaFallback(this, '✨')" />
       </div>
       <h2 class="text-3xl font-semibold tracking-tight">kth</h2>
       <p id="call-subtitle" class="text-xs text-gray-400 mt-1.5">首尔 · 秘密来电中...</p>
@@ -199,13 +201,13 @@
     </div>
   </div>
 
-  <!-- 灵动岛控制台：DeepSeek API 直入 + 本机原图槽位覆盖 + 双重存档备份 -->
+  <!-- 灵动岛控制台：DeepSeek API 直入 + 本机图片替换 + 双重存档备份 -->
   <div id="control-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-[#1c1c1e] border border-white/15 rounded-[28px] w-full max-w-sm max-h-[84vh] flex flex-col text-white shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-bold">⚙️ DeepSeek API · 原图槽位 · 永久存档</h3>
-          <p class="text-[10px] text-gray-400 mt-0.5">已植入您的原图槽位映射 (`deepseek-chat`)</p>
+          <h3 class="text-sm font-bold">⚙️ DeepSeek API · 图片与存档管理</h3>
+          <p class="text-[10px] text-gray-400 mt-0.5">支持本机图片覆盖与 `deepseek-chat` 直连</p>
         </div>
         <button onclick="closeControlCenter()" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs">✕</button>
       </div>
@@ -238,33 +240,33 @@
         </div>
 
         <div class="bg-black/40 rounded-2xl p-3.5 border border-white/10 space-y-2.5">
-          <span class="font-bold text-amber-300 block">2. 原图槽位一览与本机文件覆盖</span>
+          <span class="font-bold text-amber-300 block">2. 本机图片替换（若外部图失效可立即覆盖）</span>
           <p class="text-[10px] text-gray-400 leading-relaxed">
-            槽位1(KKT/通话头像): image_5e69da.jpg · 槽位2(倒计时): image_1fb3a5.jpg · 槽位3(主屏/锁屏): image_dddd1f.jpg · 槽位4(官咖): image_10c2d7.jpg · 槽位5-7(Shop): image_c367fc.webp / image_59922c.png / image_452a10.jpg · 槽位8-10与九宫格: image_ae2f2d.png / image_fb3f3f.png / image_b5d5d5.png / image_caf281.png / image_244249.png / image_494a6c.png / image_7a7957.png / image_061d56.png / image_2bd536.png · 黑胶封面: image_d038ba.jpg
+            图片载入失败时会自动隐藏破图问号并显示干净背景；也可随时从手机相册选择图片覆盖对应位置。
           </p>
           <div class="grid grid-cols-2 gap-2 text-[11px]">
             <label class="bg-white/10 hover:bg-white/15 rounded-xl p-2 text-center cursor-pointer transition">
-              <span>📅 2. 倒计时原图</span>
+              <span>📅 倒计时背景图</span>
               <input type="file" accept="image/*" class="hidden" onchange="uploadImageSlot('countdownImg', this)" />
             </label>
             <label class="bg-white/10 hover:bg-white/15 rounded-xl p-2 text-center cursor-pointer transition">
-              <span>💬 1. KKT/通话头像</span>
+              <span>💬 KKT/通话头像</span>
               <input type="file" accept="image/*" class="hidden" onchange="uploadImageSlot('kthAvatar', this)" />
             </label>
             <label class="bg-white/10 hover:bg-white/15 rounded-xl p-2 text-center cursor-pointer transition">
-              <span>🖼 3. 主屏幕原图</span>
+              <span>🖼 主屏幕桌布</span>
               <input type="file" accept="image/*" class="hidden" onchange="uploadImageSlot('homeWallpaper', this)" />
             </label>
             <label class="bg-white/10 hover:bg-white/15 rounded-xl p-2 text-center cursor-pointer transition">
-              <span>🔒 3. 锁屏原图</span>
+              <span>🔒 锁屏桌布</span>
               <input type="file" accept="image/*" class="hidden" onchange="uploadImageSlot('lockWallpaper', this)" />
             </label>
             <label class="bg-white/10 hover:bg-white/15 rounded-xl p-2 text-center cursor-pointer transition">
-              <span>⭐ 4. 官咖原图</span>
+              <span>⭐ 官咖主图</span>
               <input type="file" accept="image/*" class="hidden" onchange="uploadImageSlot('weverseMainImg', this)" />
             </label>
             <label class="bg-white/10 hover:bg-white/15 rounded-xl p-2 text-center cursor-pointer transition">
-              <span>💿 黑胶封面原图</span>
+              <span>💿 黑胶封面图</span>
               <input type="file" accept="image/*" class="hidden" onchange="uploadImageSlot('vinylCover', this)" />
             </label>
           </div>
@@ -301,29 +303,34 @@
 <script>
 /**
  * ============================================================================
- * 1. 您提供的原图槽位直接映射表 (不额外生成或绘制替代图片)
+ * 1. 图片槽位映射与破图自动降级处理（杜绝小问號方塊）
  * ============================================================================
  */
+function handleMediaFallback(imgEl, badgeText = '') {
+  if (!imgEl || imgEl.dataset.fallbackApplied) return;
+  imgEl.dataset.fallbackApplied = '1';
+  imgEl.style.display = 'none';
+  if (badgeText && imgEl.parentElement && !imgEl.parentElement.querySelector('.media-fallback-badge')) {
+    const badge = document.createElement('div');
+    badge.className = 'media-fallback-badge w-full h-full flex items-center justify-center text-white/90 text-xs font-semibold bg-gradient-to-br from-slate-800 to-zinc-900 px-1 text-center';
+    badge.innerText = badgeText;
+    imgEl.parentElement.appendChild(badge);
+  }
+}
+
 const PROVIDED_ORIGINAL_IMAGES = {
-  // 第 1 张：KKT 聊天室与通话头像
   kthAvatar: 'image_5e69da.jpg',
-  // 第 2 张：见面倒计时小工具
   countdownImg: 'image_1fb3a5.jpg',
-  // 第 3 张：主屏幕桌布与锁屏桌布
   homeWallpaper: 'image_dddd1f.jpg',
   lockWallpaper: 'image_dddd1f.jpg',
-  // 第 4 张：官咖主图与直播画面底图
   weverseMainImg: 'image_10c2d7.jpg',
   liveBg: 'image_10c2d7.jpg',
-  // 第 5、6、7 张：官咖 Shop 商品图
   shopPomeranian: 'image_c367fc.webp',
   shopJerseyV95: 'image_59922c.png',
   shopArirang: 'image_452a10.jpg',
-  // 黑胶唱片专辑封面图
   vinylCover: 'image_d038ba.jpg'
 };
 
-// 第 8～10 张及补齐的九宫格相册原图列表
 const PROVIDED_ALBUM_ORIGINALS = [
   { id: 'p1', title: '黑白侧脸耳钉照 (第8张)', url: 'image_ae2f2d.png' },
   { id: 'p2', title: '毛领黑白侧影照 (第9张)', url: 'image_fb3f3f.png' },
@@ -338,7 +345,7 @@ const PROVIDED_ALBUM_ORIGINALS = [
 
 /**
  * ============================================================================
- * 2. 55 条直播间连续滚动本地弹幕库 (无需 API 即可自动持续滚动)
+ * 2. 55 条直播间连续滚动本地弹幕库
  * ============================================================================
  */
 const LIVE_DANMAKU_55 = [
@@ -401,7 +408,7 @@ const LIVE_DANMAKU_55 = [
 
 /**
  * ============================================================================
- * 3. 105 条人性化推特推文库 + 10 个评论账号池 (1次API生成10条评论)
+ * 3. 105 条人性化推特推文库 + 10 个评论账号池
  * ============================================================================
  */
 const COMMENT_ACCOUNTS_10 = [
@@ -510,7 +517,7 @@ function buildInitial105Tweets() {
  * 4. 全局持久化存档与初始状态
  * ============================================================================
  */
-const STORAGE_KEY = 'kth_secret_lover_os_original_v1';
+const STORAGE_KEY = 'kth_secret_lover_os_fixed_v1';
 
 const DEFAULT_STATE = {
   isLocked: true,
@@ -642,7 +649,7 @@ function formatNowHM() {
 
 /**
  * ============================================================================
- * 5. DeepSeek API (`deepseek-chat`) 与金泰亨完整默认人设引擎 (流畅自然中文)
+ * 5. DeepSeek API (`deepseek-chat`) 与金泰亨完整默认人设引擎
  * ============================================================================
  */
 const KTH_SYSTEM_PROMPT = `你现在完全扮演防弹少年团（BTS）的金泰亨（V / kth）。你和用户“年岁”是绝对保密的地下恋人关系，全世界（包括粉丝、媒体、公司甚至其他人）都不知道你们在恋爱。
@@ -651,7 +658,7 @@ const KTH_SYSTEM_PROMPT = `你现在完全扮演防弹少年团（BTS）的金�
 - 姓名：金泰亨，1995年12月30日出生，韩国大邱/居昌人。截至2026年为30岁（韩国年龄31岁）。身高179cm，V字脸、浓眉、大眼睛、低音炮，职业为歌手/爱豆，MBTI为ENTP，外貌魅力评级4w3。
 - 用户叫“年岁”，你平时只喊她专属昵称“年年”或“年年呐”（自然地喊，不必每句话都硬带称呼）。
 
-【二、语言与表达风格（极其重要）】
+【二、语言与表达风格】
 - 直接输出流畅、自然、地道的中文：仿佛你原本是用自然韩语口语说话，现在直接呈现为顺畅、有呼吸感与分寸感的中文。绝对不要写韩文原文，绝对不要写“韩文：/ 翻译：”双语对照，也不要刻意模仿生硬机翻腔。
 - 性格：外冷内热。对陌生人有防备心、话少，但偶尔语出惊人；熟络后会展现幽默、艺术感、感性、调皮和粘人的一面；对感情认真谨慎；说话温柔、有分寸，不幼稚、不油腻、不过度网络化，关心人时温暖真诚。
 - 分段习惯：发消息时喜欢分段，如果一句话想拆成两三段，请用 "||" 分隔，系统会自动拆成连续聊天气泡。
@@ -788,9 +795,9 @@ function renderCurrentScreen() {
 
 function renderLockScreen(container) {
   container.innerHTML = `
-    <div class="relative flex-1 bg-black flex flex-col justify-between overflow-hidden select-none">
+    <div class="relative flex-1 bg-black flex flex-col justify-between overflow-y-auto no-scrollbar select-none">
       <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <img src="${state.images.lockWallpaper}" class="w-full h-[64%] object-cover opacity-95" alt="Lockscreen" />
+        <img src="${state.images.lockWallpaper}" class="w-full h-[64%] object-cover opacity-95" alt="Lockscreen" onerror="handleMediaFallback(this)" />
         <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black"></div>
       </div>
 
@@ -842,7 +849,7 @@ function openPasscodeScreen(targetAfterUnlock = 'home') {
 
   viewport.innerHTML = `
     <div class="relative flex-1 bg-[#141418] flex flex-col justify-between py-10 px-8 select-none overflow-hidden">
-      <img src="${state.images.lockWallpaper}" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110 pointer-events-none" />
+      <img src="${state.images.lockWallpaper}" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110 pointer-events-none" onerror="handleMediaFallback(this)" />
 
       <div class="relative z-10 text-center mt-4">
         <p class="text-lg font-medium text-white tracking-wide">输入密码</p>
@@ -989,7 +996,7 @@ async function pushKthSecretMessage(triggerPrompt, scenario) {
 
 /**
  * ============================================================================
- * 7. 主屏幕与各款完整原生 App 渲染
+ * 7. 主屏幕与各款完整原生 App 渲染（已修正左上角小工具排版与破图容错）
  * ============================================================================
  */
 function openApp(appId) {
@@ -1044,20 +1051,24 @@ function goHome() {
 function renderHomeScreen(container) {
   container.innerHTML = `
     <div class="relative flex-1 flex flex-col justify-between px-5 pt-1 pb-3 overflow-y-auto no-scrollbar">
-      <img src="${state.images.homeWallpaper}" class="absolute inset-0 w-full h-full object-cover brightness-75 pointer-events-none" alt="Wallpaper" />
-      <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/75 pointer-events-none"></div>
+      <img src="${state.images.homeWallpaper}" class="absolute inset-0 w-full h-full object-cover brightness-75 pointer-events-none" alt="Wallpaper" onerror="handleMediaFallback(this)" />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/75 pointer-events-none"></div>
 
+      <!-- 顶部双小工具：独立分行排版，彻底避免文字重叠 -->
       <div class="relative z-10 grid grid-cols-2 gap-3.5 mt-1">
-        <div onclick="openApp('calendar')" class="relative h-40 rounded-[26px] overflow-hidden shadow-xl border border-white/15 cursor-pointer active:scale-95 transition">
-          <img src="${state.images.countdownImg}" class="absolute inset-0 w-full h-full object-cover" alt="Countdown" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/35 p-3.5 flex flex-col justify-between">
-            <span class="text-[11px] font-semibold text-white/95">见面倒计时</span>
+        <div onclick="openApp('calendar')" class="relative h-40 rounded-[26px] overflow-hidden shadow-xl border border-white/15 bg-gradient-to-br from-[#2b2d42] to-[#11131a] cursor-pointer active:scale-95 transition">
+          <img src="${state.images.countdownImg}" class="absolute inset-0 w-full h-full object-cover" alt="Countdown" onerror="handleMediaFallback(this)" />
+          <div class="relative z-10 h-full bg-gradient-to-t from-black/85 via-black/30 to-black/45 p-3.5 flex flex-col justify-between">
+            <div class="space-y-0.5 pr-1">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-200/90 leading-tight">COUNTDOWN</span>
+              <span class="block text-[12px] font-semibold text-white leading-snug">见面倒计时</span>
+            </div>
             <div>
               <div class="flex items-baseline gap-1">
-                <span class="text-[38px] font-extrabold text-white leading-none">${state.countdown.days}</span>
+                <span class="text-[36px] font-extrabold text-white leading-none">${state.countdown.days}</span>
                 <span class="text-xs font-semibold text-white">天</span>
               </div>
-              <p class="text-[10px] text-white/80 mt-1">${state.countdown.targetText}</p>
+              <p class="text-[10px] text-white/85 mt-1 leading-tight">${state.countdown.targetText}</p>
             </div>
           </div>
         </div>
@@ -1080,12 +1091,12 @@ function renderHomeScreen(container) {
         </div>
       </div>
 
-      <div class="relative z-10 grid grid-cols-2 gap-3.5 text-center text-[11px] text-white/90 font-medium -mt-1.5">
+      <div class="relative z-10 grid grid-cols-2 gap-3.5 text-center text-[11px] text-white/90 font-medium mt-1.5">
         <span>倒计时</span>
         <span>日历</span>
       </div>
 
-      <div class="relative z-10 grid grid-cols-4 gap-y-4 gap-x-3 my-1">
+      <div class="relative z-10 grid grid-cols-4 gap-y-4 gap-x-3 my-2">
         <button onclick="openApp('insta')" class="flex flex-col items-center gap-1.5 active:scale-90 transition">
           <div class="w-14 h-14 rounded-[16px] bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shadow-lg">
             <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -1161,14 +1172,14 @@ function renderHomeScreen(container) {
         </button>
       </div>
 
-      <div class="relative z-10 flex justify-center">
+      <div class="relative z-10 flex justify-center my-1">
         <button onclick="openControlCenter()" class="bg-white/25 backdrop-blur-md text-white text-[11px] px-4 py-1.5 rounded-full flex items-center gap-1.5 border border-white/15 shadow">
           <span>🔍</span>
           <span>${state.apiConfig.apiKey ? 'DeepSeek Chat 已直连 · 管理存档' : '搜索 · 直入 DeepSeek API 与存档'}</span>
         </button>
       </div>
 
-      <div class="relative z-10 bg-white/25 backdrop-blur-xl rounded-[28px] p-3 flex items-center justify-around border border-white/15 shadow-2xl">
+      <div class="relative z-10 bg-white/25 backdrop-blur-xl rounded-[28px] p-3 flex items-center justify-around border border-white/15 shadow-2xl mt-1">
         <button onclick="openApp('phone')" class="w-[52px] h-[52px] rounded-[15px] bg-[#34C759] flex items-center justify-center shadow-md active:scale-90 transition">
           <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
         </button>
@@ -1203,8 +1214,8 @@ function renderWeverseApp(container) {
   container.innerHTML = `
     <div class="flex-1 bg-black text-white flex flex-col overflow-hidden">
       <div class="bg-gradient-to-b from-[#495248] via-[#6e746d] to-[#878a86] pt-2 pb-4 px-4 text-center relative">
-        <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border-2 border-white/30 shadow-lg">
-          <img src="${state.images.kthAvatar}" class="w-full h-full object-cover" />
+        <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border-2 border-white/30 shadow-lg flex items-center justify-center bg-white/15">
+          <img src="${state.images.kthAvatar}" class="w-full h-full object-cover" onerror="handleMediaFallback(this, 'V')" />
         </div>
         <p class="text-[11px] text-white/90 mt-2">🎂 1995.12.30</p>
         <div class="flex items-center justify-center gap-1 mt-0.5">
@@ -1257,7 +1268,7 @@ function renderWvTabBody() {
 
         <div class="bg-[#1c1c1e] rounded-2xl p-3.5 space-y-2.5 border border-white/10">
           <div class="flex items-center gap-2.5">
-            <img src="${state.images.kthAvatar}" class="w-9 h-9 rounded-full object-cover" />
+            <img src="${state.images.kthAvatar}" class="w-9 h-9 rounded-full object-cover" onerror="handleMediaFallback(this)" />
             <div>
               <div class="flex items-center gap-1">
                 <span class="text-xs font-bold">V</span>
@@ -1267,7 +1278,7 @@ function renderWvTabBody() {
             </div>
           </div>
           <p class="text-xs leading-relaxed">路上有点冷，围巾戴好，等会儿见。 ❤️ 开心呢</p>
-          <img src="${state.images.weverseMainImg}" class="w-full h-56 object-cover rounded-xl" />
+          <img src="${state.images.weverseMainImg}" class="w-full h-56 object-cover rounded-xl" onerror="handleMediaFallback(this, 'V · 官咖照片')" />
         </div>
       </div>
     `;
@@ -1298,8 +1309,8 @@ function renderWvTabBody() {
           ${items.map(it => `
             <div onclick='openBlackCardSheet(${JSON.stringify(it)})' class="bg-white rounded-2xl p-2.5 shadow-sm border border-gray-100 flex flex-col justify-between cursor-pointer active:scale-95 transition">
               <div>
-                <div class="relative h-28 rounded-xl overflow-hidden bg-white mb-2 flex items-center justify-center">
-                  <img src="${it.img}" class="w-full h-full object-contain" />
+                <div class="relative h-28 rounded-xl overflow-hidden bg-gray-100 mb-2 flex items-center justify-center">
+                  <img src="${it.img}" class="w-full h-full object-contain" onerror="handleMediaFallback(this, '${it.tag}')" />
                   <span class="absolute top-1.5 left-1.5 bg-black/80 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${it.tag}</span>
                 </div>
                 <p class="text-[11px] font-bold text-gray-900 line-clamp-2">${it.name}</p>
@@ -1401,7 +1412,7 @@ function submitBlackCardPay() {
 
 /**
  * ----------------------------------------------------------------------------
- * 触发器1核心：V LIVE 直播间 (55条本地滚动弹幕 + 真实看视频 + 弹幕触发KKT私聊)
+ * 触发器1核心：V LIVE 直播间
  * ----------------------------------------------------------------------------
  */
 let liveStreamInterval = null;
@@ -1413,12 +1424,12 @@ function renderLiveStreamApp(container) {
   container.innerHTML = `
     <div class="relative flex-1 bg-black flex flex-col justify-between overflow-hidden">
       <video id="live-video-player" class="hidden absolute inset-0 w-full h-full object-cover" playsinline loop autoplay muted></video>
-      <img id="live-poster-img" src="${state.images.liveBg}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000" alt="V Live" />
+      <img id="live-poster-img" src="${state.images.liveBg}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000" alt="V Live" onerror="handleMediaFallback(this)" />
       <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/85 pointer-events-none"></div>
 
       <div class="relative z-10 flex items-center justify-between px-3.5 pt-2">
         <div class="flex items-center gap-2 bg-black/45 backdrop-blur-md pr-3 pl-1 py-1 rounded-full">
-          <img src="${state.images.kthAvatar}" class="w-7 h-7 rounded-full object-cover" />
+          <img src="${state.images.kthAvatar}" class="w-7 h-7 rounded-full object-cover" onerror="handleMediaFallback(this)" />
           <span class="text-xs font-bold">V</span>
           <span class="bg-[#FF2A5F] text-[10px] font-extrabold px-1.5 py-0.5 rounded">LIVE</span>
           <span class="text-[11px] text-gray-200">👁 12,521</span>
@@ -1590,7 +1601,7 @@ function renderKktChatList() {
         <div class="flex items-end justify-end gap-1.5">
           <span class="text-[10px] text-gray-600">${m.time}</span>
           <div class="bg-[#FEE500] text-gray-900 rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs max-w-[72%] shadow-sm leading-relaxed">
-            ${m.img ? `<img src="${m.img}" class="rounded-xl mb-1.5 max-h-36 object-cover" />` : ''}
+            ${m.img ? `<img src="${m.img}" class="rounded-xl mb-1.5 max-h-36 object-cover" onerror="handleMediaFallback(this)" />` : ''}
             ${m.text}
           </div>
         </div>
@@ -1598,7 +1609,7 @@ function renderKktChatList() {
     } else {
       return `
         <div class="flex items-start gap-2">
-          <img src="${state.images.kthAvatar}" class="w-9 h-9 rounded-2xl object-cover shadow-sm shrink-0" />
+          <img src="${state.images.kthAvatar}" class="w-9 h-9 rounded-2xl object-cover shadow-sm shrink-0" onerror="handleMediaFallback(this)" />
           <div>
             <span class="text-[11px] text-gray-700 font-medium block mb-0.5">kth</span>
             <div class="flex items-end gap-1.5">
@@ -1659,7 +1670,7 @@ async function sendUserKkt(imgUrl = null) {
 
 /**
  * ----------------------------------------------------------------------------
- * 触发器2核心：推特 / X (105条推文 + 发推触发语音来电 + 1次API生成10条评论分给10个账号)
+ * 触发器2核心：推特 / X
  * ----------------------------------------------------------------------------
  */
 let twTab = 'forYou';
@@ -1997,7 +2008,7 @@ function renderPhoneApp(container) {
           <div onclick="${c.isKth ? "startIncomingVoiceCall('主动拨打给他的秘密语音')" : ''}" class="px-3.5 py-2.5 flex items-center justify-between ${c.isKth ? 'cursor-pointer active:bg-gray-50' : ''}">
             <div class="flex items-center gap-3">
               ${c.avatar
-                ? `<img src="${c.avatar}" class="w-9 h-9 rounded-full object-cover" />`
+                ? `<img src="${c.avatar}" class="w-9 h-9 rounded-full object-cover" onerror="handleMediaFallback(this)" />`
                 : `<div class="w-9 h-9 rounded-full ${c.bg} text-white font-bold text-xs flex items-center justify-center">${c.ch}</div>`
               }
               <div>
@@ -2345,8 +2356,8 @@ function renderPhotosApp(container) {
       <div class="flex-1 overflow-y-auto no-scrollbar">
         <div class="grid grid-cols-3 gap-0.5">
           ${state.album.map((p, idx) => `
-            <div onclick="sendAlbumPhotoToKth(${idx})" class="relative aspect-square bg-gray-100 overflow-hidden cursor-pointer group">
-              <img src="${p.url}" class="w-full h-full object-cover" />
+            <div onclick="sendAlbumPhotoToKth(${idx})" class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer group flex items-center justify-center">
+              <img src="${p.url}" class="w-full h-full object-cover" onerror="handleMediaFallback(this, '${p.title.slice(0, 6)}')" />
               <div class="absolute inset-x-0 bottom-0 bg-black/55 text-white text-[9px] py-1 px-1.5 opacity-0 group-hover:opacity-100 transition truncate">
                 发给 kth ›
               </div>
@@ -2480,7 +2491,9 @@ function renderMusicApp(container) {
 
       <div class="rounded-[28px] p-5 text-white bg-gradient-to-b from-[#E85D75] to-[#9E2A47] shadow-xl text-center space-y-4 my-2">
         <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
-          <img src="${state.images.vinylCover}" class="w-24 h-24 rounded-2xl object-cover border-2 border-white/60 shadow-md -ml-6" alt="Cover" />
+          <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-white/60 shadow-md -ml-6 flex items-center justify-center bg-black/25">
+            <img src="${state.images.vinylCover}" class="w-full h-full object-cover" alt="Cover" onerror="handleMediaFallback(this, '♪')" />
+          </div>
           <div class="w-28 h-28 rounded-full bg-[#18181b] border-4 border-black/40 shadow-2xl flex items-center justify-center -ml-8 ${isVinylPlaying ? 'vinyl-spinning' : ''}">
             <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-[#E85D75]">
               <div class="w-3 h-3 rounded-full bg-white"></div>
@@ -2642,7 +2655,7 @@ function renderInstaApp(container) {
         <div class="bg-[#161618] rounded-2xl overflow-hidden border border-white/10">
           <div class="p-3 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover" />
+              <img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover" onerror="handleMediaFallback(this)" />
               <div>
                 <p class="text-xs font-bold">thv.vante</p>
                 <p class="text-[10px] text-gray-400">식린이 植物角 · 刚刚</p>
@@ -2650,7 +2663,7 @@ function renderInstaApp(container) {
             </div>
             <span class="bg-[#28CD41] text-black text-[9px] font-bold px-2 py-0.5 rounded-full">挚友</span>
           </div>
-          <img src="${state.album[4].url}" class="w-full h-56 object-cover" />
+          <img src="${state.album[4].url}" class="w-full h-56 object-cover" onerror="handleMediaFallback(this, 'Vante · 挚友动态')" />
           <div class="p-3.5 space-y-2">
             <div class="flex items-center gap-4 text-lg">
               <button onclick="this.innerText='❤️'; pushKthSecretMessage('我点赞了你IG挚友动态', 'chat');" class="active:scale-125 transition">🤍</button>
@@ -2666,7 +2679,7 @@ function renderInstaApp(container) {
 
 /**
  * ============================================================================
- * 8. 灵动岛控制台：DeepSeek API 测试 / 原图槽位覆盖 / 存档导出导入
+ * 8. 灵动岛控制台：DeepSeek API 测试 / 图片替换 / 存档导出导入
  * ============================================================================
  */
 function openControlCenter() {
