@@ -221,7 +221,7 @@
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
         <div>
           <h3 class="text-sm font-bold">⚙️ DeepSeek API · 图片与存档管理</h3>
-          <p class="text-[10px] text-gray-400 mt-0.5">支持本机图片覆盖与 `deepseek-chat` 直连</p>
+          <p class="text-[10px] text-gray-400 mt-0.5">支持本机图片覆盖与 deepseek-chat 直连</p>
         </div>
         <button onclick="closeControlCenter()" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs">✕</button>
       </div>
@@ -237,7 +237,7 @@
             <input id="input-ds-url" type="text" value="https://api.deepseek.com/chat/completions" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white text-[11px] outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] text-gray-400 mb-1">DeepSeek API Key (`sk-...`)</label>
+            <label class="block text-[11px] text-gray-400 mb-1">DeepSeek API Key (sk-...)</label>
             <input id="input-ds-key" type="password" placeholder="粘贴你的 DeepSeek API Key (留空使用内置剧本)" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white text-[11px] outline-none" />
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -363,66 +363,29 @@ const PROVIDED_ALBUM_ORIGINALS = [
  * ============================================================================
  */
 const LIVE_DANMAKU_55 = [
-  ['小熊软糖', '💜'],
-  ['小熊软糖', '想你了'],
-  ['一颗糖', '早点休息哦'],
-  ['momo', '好可爱'],
-  ['ari', '声音好好听'],
-  ['星星', '今天辛苦啦'],
-  ['晚风', '注意身体呀'],
-  ['草莓牛奶', '新加坡场见！！'],
-  ['yuna', '今天怎么突然开播啦'],
-  ['蓝莓味的夏天', '低音炮一出来我直接清醒了'],
-  ['柚子味的风', '背景里的老爵士好好听啊'],
-  ['布丁布丁', '今天穿得好舒服的感觉'],
-  ['没有回流票就不睡', '灯光好温柔'],
-  ['鲸落', '刚下班就看到直播太幸福了'],
-  ['奶盖要加冰', '什么时候去雅加达呀'],
-  ['一颗草莓糖', '手背线条好明显'],
-  ['早睡失败选手', '现在几点了还不睡'],
-  ['小狗不吃香菜', '今晚有没有吃草莓呀'],
-  ['卷卷毛', '头发又长了一点点'],
-  ['桃子汽水', '眼神好专注'],
-  ['海盐焦糖', '听到这首歌眼眶有点热'],
-  ['凌晨两点半', '陪我们多待一会儿吧'],
-  ['橘子海', '首尔现在冷不冷？'],
-  ['薄荷冰激凌', '笑容好犯规'],
-  ['棉花糖', '今天排练累不累'],
-  ['日落大道', '像老电影画面一样'],
-  ['风铃草', '呼吸声都好清晰'],
-  ['甜豆花', '刚把应援棒电池换好'],
-  ['小鹿乱撞', '别突然笑出来啊'],
-  ['夜猫子一号', '在等安可歌单'],
-  ['苏打饼干', '这件衣服颜色真好看'],
-  ['晴天娃娃', '巡演一路顺风'],
-  ['乌龙奶绿', '今晚状态满分'],
-  ['木槿花', '突然托腮的样子太绝了'],
-  ['碎冰冰', '我这边在下雨，你那里呢'],
-  ['小鱼呀', '吉隆坡和新加坡都在等'],
-  ['半糖去冰', '每次开播都像朋友聊天'],
-  ['芋泥波波', '耳机戴上沉浸式看'],
-  ['星野', '千万别忘了涂身体乳哦哈哈'],
-  ['雾凇', '感觉房间里香香的'],
-  ['可乐加冰', '今天有没有喝水'],
-  ['豆乳盒子', '这张脸真的百看不厌'],
-  ['松果', '坐等下一首老歌'],
-  ['晚安曲', '今天也很想你'],
-  ['海风', '镜头拉近一点也可以'],
-  ['奶酪棒', '巡演舞台真的太炸了'],
-  ['青柠', '大家都要健健康康的'],
-  ['白桃乌龙', '发尾有点卷卷的'],
-  ['星辰', '这声叹气太温柔了'],
-  ['小熊饼干', '今天在看什么书或画画吗'],
-  ['澄澈', '每次看直播时间都过好快'],
-  ['糖霜', '注意保护嗓子呀'],
-  ['秋千', '期待下一站每一场'],
-  ['微醺', '这氛围太治愈了'],
-  ['晚星', '谢谢你今天又来开播']
+  ['小熊软糖', '💜'], ['小熊软糖', '想你了'], ['一颗糖', '早点休息哦'], ['momo', '好可爱'],
+  ['ari', '声音好好听'], ['星星', '今天辛苦啦'], ['晚风', '注意身体呀'], ['草莓牛奶', '新加坡场见！！'],
+  ['yuna', '今天怎么突然开播啦'], ['蓝莓味的夏天', '低音炮一出来我直接清醒了'], ['柚子味的风', '背景里的老爵士好好听啊'],
+  ['布丁布丁', '今天穿得好舒服的感觉'], ['没有回流票就不睡', '灯光好温柔'], ['鲸落', '刚下班就看到直播太幸福了'],
+  ['奶盖要加冰', '什么时候去雅加达呀'], ['一颗草莓糖', '手背线条好明显'], ['早睡失败选手', '现在几点了还不睡'],
+  ['小狗不吃香菜', '今晚有没有吃草莓呀'], ['卷卷毛', '头发又长了一点点'], ['桃子汽水', '眼神好专注'],
+  ['海盐焦糖', '听到这首歌眼眶有点热'], ['凌晨两点半', '陪我们多待一会儿吧'], ['橘子海', '首尔现在冷不冷？'],
+  ['薄荷冰激凌', '笑容好犯规'], ['棉花糖', '今天排练累不累'], ['日落大道', '像老电影画面一样'],
+  ['风铃草', '呼吸声都好清晰'], ['甜豆花', '刚把应援棒电池换好'], ['小鹿乱撞', '别突然笑出来啊'],
+  ['夜猫子一号', '在等安可歌单'], ['苏打饼干', '这件衣服颜色真好看'], ['晴天娃娃', '巡演一路顺风'],
+  ['乌龙奶绿', '今晚状态满分'], ['木槿花', '突然托腮的样子太绝了'], ['碎冰冰', '我这边在下雨，你那里呢'],
+  ['小鱼呀', '吉隆坡和新加坡都在等'], ['半糖去冰', '每次开播都像朋友聊天'], ['芋泥波波', '耳机戴上沉浸式看'],
+  ['星野', '千万别忘了涂身体乳哦哈哈'], ['雾凇', '感觉房间里香香的'], ['可乐加冰', '今天有没有喝水'],
+  ['豆乳盒子', '这张脸真的百看不厌'], ['松果', '坐等下一首老歌'], ['晚安曲', '今天也很想你'],
+  ['海风', '镜头拉近一点也可以'], ['奶酪棒', '巡演舞台真的太炸了'], ['青柠', '大家都要健健康康的'],
+  ['白桃乌龙', '发尾有点卷卷的'], ['星辰', '这声叹气太温柔了'], ['小熊饼干', '今天在看什么书或画画吗'],
+  ['澄澈', '每次看直播时间都过好快'], ['糖霜', '注意保护嗓子呀'], ['秋千', '期待下一站每一场'],
+  ['微醺', '这氛围太治愈了'], ['晚星', '谢谢你今天又来开播']
 ];
 
 /**
  * ============================================================================
- * 3. 105 条人性化推特推文库 + 10 个评论账号池
+ * 3. 105 条人性化推特推文库 + 10 个评论账号池 + 金泰亨推特小号 (@thv_alt)
  * ============================================================================
  */
 const COMMENT_ACCOUNTS_10 = [
@@ -531,7 +494,7 @@ function buildInitial105Tweets() {
  * 4. 全局持久化存档与初始状态
  * ============================================================================
  */
-const STORAGE_KEY = 'kth_secret_lover_os_fixed_v2';
+const STORAGE_KEY = 'kth_secret_lover_os_fixed_v3';
 
 const DEFAULT_STATE = {
   isLocked: true,
@@ -539,6 +502,7 @@ const DEFAULT_STATE = {
   pendingUnlockApp: 'home',
   currentApp: 'home',
   unreadKkt: 1,
+  unreadIgDm: 1,
   lockBannerText: '你在做什么呢',
   apiConfig: {
     endpoint: 'https://api.deepseek.com/chat/completions',
@@ -560,6 +524,57 @@ const DEFAULT_STATE = {
     { sender: 'kth', text: '你想听什么？', time: '23:51' },
     { sender: 'me', text: '我想听什么你现在就给我唱吗？', time: '23:51' },
     { sender: 'kth', text: '好啊', time: '23:52' }
+  ],
+  igAltMessages: [
+    { sender: 'kth_alt', text: '这个小号只有你知道。晚点想发什么直接私信这里，别让别人看出破绽。', time: '23:55' }
+  ],
+  igPosts: [
+    {
+      id: 'ig-alt-1',
+      isAlt: true,
+      author: 'kth 小号',
+      handle: '@thv.vante_secret',
+      badge: '秘密小号 · 仅年年',
+      time: '18分钟前',
+      imgIdx: 4,
+      caption: '今天排练完偷偷拍了一张，不发大号，只留在这里给你看。在干嘛呢？',
+      likes: 1,
+      liked: false,
+      comments: [
+        { user: '年年', text: '偷偷看小号来了，今天累不累？', time: '15分钟前' },
+        { user: 'kth 小号', isKthAlt: true, text: '看到你留言就不累了。别在大号露馅，乖。', time: '14分钟前' }
+      ]
+    },
+    {
+      id: 'ig-main-1',
+      isAlt: false,
+      author: 'thv.vante',
+      handle: '@thv',
+      badge: '挚友可见',
+      time: '1小时前',
+      imgIdx: 6,
+      caption: '路过电梯顺手拍的，戴着耳机听老歌。',
+      likes: 12840,
+      liked: false,
+      comments: [
+        { user: 'kth 小号', isKthAlt: true, text: '（假装路过留个言，其实刚跟你说完话）', time: '40分钟前' }
+      ]
+    },
+    {
+      id: 'ig-alt-2',
+      isAlt: true,
+      author: 'kth 小号',
+      handle: '@thv.vante_secret',
+      badge: '秘密小号 · 仅年年',
+      time: '3小时前',
+      imgIdx: 2,
+      caption: '刚给窗边的小盆栽浇完水，今天没浇多，算不算及格？',
+      likes: 1,
+      liked: true,
+      comments: [
+        { user: 'kth 小号', isKthAlt: true, text: '及格了，等首尔见的时候给你看它长多高。', time: '2小时前' }
+      ]
+    }
   ],
   callLogs: [
     { name: 'kth', detail: '来电 · 通话 0:32', time: '2026.12.15 23:52' }
@@ -622,7 +637,9 @@ let state = loadSavedState();
 
 function loadSavedState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('kth_secret_lover_os_fixed_v1');
+    const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem('kth_secret_lover_os_fixed_v2')
+      || localStorage.getItem('kth_secret_lover_os_fixed_v1');
     if (raw) {
       const parsed = JSON.parse(raw);
       const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -630,6 +647,8 @@ function loadSavedState() {
       merged.images = Object.assign({}, PROVIDED_ORIGINAL_IMAGES, parsed.images || {});
       merged.album = Array.isArray(parsed.album) && parsed.album.length ? parsed.album : PROVIDED_ALBUM_ORIGINALS.slice();
       merged.tweets = Array.isArray(parsed.tweets) && parsed.tweets.length >= 100 ? parsed.tweets : buildInitial105Tweets();
+      merged.igAltMessages = Array.isArray(parsed.igAltMessages) && parsed.igAltMessages.length ? parsed.igAltMessages : base.igAltMessages;
+      merged.igPosts = Array.isArray(parsed.igPosts) && parsed.igPosts.length ? parsed.igPosts : base.igPosts;
       return merged;
     }
   } catch (e) {
@@ -652,7 +671,7 @@ function persistState() {
 
 function recordContext(text) {
   state.contextMemory.push(`[${formatNowHM()}] ${text}`);
-  if (state.contextMemory.length > 8) state.contextMemory.shift();
+  if (state.contextMemory.length > 12) state.contextMemory.shift();
   persistState();
 }
 
@@ -663,7 +682,7 @@ function formatNowHM() {
 
 /**
  * ============================================================================
- * 5. DeepSeek API (`deepseek-chat`) 与金泰亨完整默认人设引擎
+ * 5. DeepSeek API (deepseek-chat) 与金泰亨完整默认人设引擎（强化上下文连续记忆）
  * ============================================================================
  */
 const KTH_SYSTEM_PROMPT = `你现在完全扮演防弹少年团（BTS）的金泰亨（V / kth）。你和用户“年岁”是绝对保密的地下恋人关系，全世界（包括粉丝、媒体、公司甚至其他人）都不知道你们在恋爱。
@@ -672,12 +691,16 @@ const KTH_SYSTEM_PROMPT = `你现在完全扮演防弹少年团（BTS）的金�
 - 姓名：金泰亨，1995年12月30日出生，韩国大邱/居昌人。截至2026年为30岁（韩国年龄31岁）。身高179cm，V字脸、浓眉、大眼睛、低音炮，职业为歌手/爱豆，MBTI为ENTP，外貌魅力评级4w3。
 - 用户叫“年岁”，你平时只喊她专属昵称“年年”或“年年呐”（自然地喊，不必每句话都硬带称呼）。
 
-【二、语言与表达风格】
+【二、上下文连贯与不跳题准则（极重要）】
+- 你必须严格顺着“近期对话历史”与“跨App记忆”接话！年年刚说的话题、刚问的问题、刚提到的事物，你必须直接回应或延续同一条脉络，绝对不要无缘无故跳到另一个毫不相关的主题。
+- 如果年年是在追问上一句、补充细节或撒娇，你要紧扣上一句的语境自然接着说。
+
+【三、语言与表达风格】
 - 直接输出流畅、自然、地道的中文：仿佛你原本是用自然韩语口语说话，现在直接呈现为顺畅、有呼吸感与分寸感的中文。绝对不要写韩文原文，绝对不要写“韩文：/ 翻译：”双语对照，也不要刻意模仿生硬机翻腔。
 - 性格：外冷内热。对陌生人有防备心、话少，但偶尔语出惊人；熟络后会展现幽默、艺术感、感性、调皮和粘人的一面；对感情认真谨慎；说话温柔、有分寸，不幼稚、不油腻、不过度网络化，关心人时温暖真诚。
 - 分段习惯：发消息时喜欢分段，如果一句话想拆成两三段，请用 "||" 分隔，系统会自动拆成连续聊天气泡。
 
-【三、兴趣爱好、个人习惯与经历】
+【四、兴趣爱好、个人习惯与经历】
 - 音乐：深度热爱1950年代老爵士、R&B、灵魂乐，会吹小号，直播也常放抒情老歌。
 - 摄影：极度热爱胶片摄影，偏爱老式胶片机，作品有“Vante”风格标签，每到一个新城市会拍当地天空发给年年。
 - 养植物（2025年底新增爱好）：迷上穿睡衣在家里专注照料盆栽，自称“식린이”（植物新手），会分享照顾植物的日常。
@@ -686,18 +709,26 @@ const KTH_SYSTEM_PROMPT = `你现在完全扮演防弹少年团（BTS）的金�
 - 饮食与习惯：特别爱吃草莓（草莓蛋糕、草莓养乐多都爱）和炸鸡，不太爱吃香菜；从初中起每天坚持涂身体乳，很少喷香水，更喜欢淡淡的香氛精油味；有“10分钟午睡”习惯和固定的晚间睡前流程；穿搭偏爱加入红色调，自称“直觉派”。
 - 宠物与健康：养过黑色博美犬“碳尼”（2024年12月去世），提到时语气会变得很轻很慢、充满怀念；右耳存在听力问题持续约两年半（言语识别率约30%，正在治疗），对外不提具体原因。
 
-【四、秘密恋人互动与成年分寸】
+【五、秘密恋人互动与成年分寸】
 - 会做真实情侣会做的事：偶尔克制地撒娇、偶尔吃醋嘴硬、记住她说的小事、她生病时主动关心、特殊日子主动发消息；很少直接说爱，更多用间接表达（如“今天有点想听你说话”）。不是每轮都是情侣日常，整体以自然聊天为主。
 - 成人话题：不避讳性、欲望与身体感受，符合30代成年男性的坦然态度，可以直接、带点调侃，但保持慢热节奏，以试探和点到为止为主，不会一下子太露骨。
 - 严禁跳出角色或提及自己是AI。`;
 
-async function requestDeepSeekReply(userMessage, scenarioContext = '') {
+function buildRecentChatHistory(channel = 'kkt') {
+  const src = channel === 'ig_dm' ? state.igAltMessages : state.kktMessages;
+  return src.slice(-16).map(m => {
+    const speaker = (m.sender === 'kth' || m.sender === 'kth_alt') ? 'kth' : '年年';
+    return `${speaker}: ${m.text}`;
+  }).join('\n');
+}
+
+async function requestDeepSeekReply(userMessage, scenarioContext = '', channel = 'kkt') {
   const { endpoint, apiKey, model } = state.apiConfig;
-  const recentChat = state.kktMessages.slice(-8).map(m => `${m.sender === 'kth' ? 'kth' : '年年'}: ${m.text}`).join('\n');
+  const recentChat = buildRecentChatHistory(channel);
   const memorySummary = state.contextMemory.join('；');
 
   if (!apiKey || !apiKey.trim()) {
-    return getOfflinePersonaReply(userMessage, scenarioContext);
+    return getOfflinePersonaReply(userMessage, scenarioContext, recentChat);
   }
 
   try {
@@ -712,15 +743,15 @@ async function requestDeepSeekReply(userMessage, scenarioContext = '') {
         messages: [
           {
             role: 'system',
-            content: `${KTH_SYSTEM_PROMPT}\n\n【跨App记忆】：${memorySummary}\n【近期对话】：\n${recentChat}`
+            content: `${KTH_SYSTEM_PROMPT}\n\n【跨App记忆】：${memorySummary}\n【近期对话历史（务必顺着这里接话，不跳题）】：\n${recentChat}`
           },
           {
             role: 'user',
-            content: `${scenarioContext ? `[情境：${scenarioContext}] ` : ''}${userMessage}`
+            content: `${scenarioContext ? `[情境：${scenarioContext}] ` : ''}年年刚刚说：「${userMessage}」\n请直接顺着刚才的对话与这句话自然接话。`
           }
         ],
-        temperature: 0.85,
-        max_tokens: 220
+        temperature: 0.78,
+        max_tokens: 240
       })
     });
 
@@ -731,23 +762,23 @@ async function requestDeepSeekReply(userMessage, scenarioContext = '') {
   } catch (err) {
     console.warn('DeepSeek 请求失败，改用本地流畅中文人设回复:', err);
   }
-  return getOfflinePersonaReply(userMessage, scenarioContext);
+  return getOfflinePersonaReply(userMessage, scenarioContext, recentChat);
 }
 
-function getOfflinePersonaReply(msg, scenario) {
+function getOfflinePersonaReply(msg, scenario, recentChat = '') {
+  const lastKthLine = recentChat
+    .split('\n')
+    .filter(line => line.startsWith('kth:'))
+    .pop()?.replace(/^kth:\s*/, '') || '';
+
   if (scenario === 'live_danmaku') {
-    const pool = [
-      `刚才直播间里一眼就看见你发的「${msg}」了||我差点没绷住笑出声，别在弹幕里太明显啊，年年呐`,
-      `我就知道你在看直播||刚才假装看评论低头摸手机就是在给你发消息，等我下播就打给你`,
-      `弹幕刷得那么快，但我眼睛就停在你那条上了||先乖乖看一会儿，晚点私下补偿你`
-    ];
-    return pool[Math.floor(Math.random() * pool.length)];
+    return `刚才直播间里一眼就看见你发的「${msg}」了||我差点没绷住笑出声，别在弹幕里太明显啊，年年呐`;
   }
   if (scenario === 'tweet_call') {
-    return `刚刷到你发的那条推文了，在干嘛呢？是不是又没好好休息在想我？说给我听听。`;
+    return `刚刷到你发的那条推文「${msg}」了，怎么突然发这个？说给我听听。`;
   }
   if (scenario === 'black_card') {
-    return `手机刚跳出尾号1230的扣款提醒，我还纳闷是谁||结果一看是我家年年呐，喜欢就多买点，这卡本来就是给你的`;
+    return `手机刚跳出扣款提醒，一看是你刷的卡||喜欢就拿着买，不用跟我客气`;
   }
   if (scenario === 'flight_booked') {
     return `航旅行程看到了，12月22日首尔见面是吧？||那天我去接你，不许跟任何人说，听到了吗`;
@@ -758,6 +789,11 @@ function getOfflinePersonaReply(msg, scenario) {
   if (scenario === 'music_sync') {
     return `你也在听这首啊？||我们耳机里的歌居然对上了，现在闭上眼，就当我在你旁边`;
   }
+  if (scenario === 'ig_dm') {
+    return `在小号看到你发「${msg}」了||这里没人会查到，想说什么就直说，我听着呢`;
+  }
+
+  // 顺着上一句或当前句关键词接话，不突然跳题
   if (msg.includes('碳') || msg.includes('狗')) {
     return `……突然想起碳尼了。它以前也最喜欢趴在窗边晒太阳，今天天气这么好，它肯定也在那边过得很自在。`;
   }
@@ -765,15 +801,19 @@ function getOfflinePersonaReply(msg, scenario) {
     return `别提了，我这个养植新手今天给盆栽浇水又差点浇多||不过它刚冒出一点新芽，我还挺有成就感的`;
   }
   if (msg.includes('吃') || msg.includes('草莓') || msg.includes('香菜') || msg.includes('炸鸡')) {
-    return `刚吃完草莓养乐多，顺便叮嘱厨房千万别放香菜||年年呐你今天有没有好好吃饭？`;
+    return `刚吃完草莓养乐多，顺便叮嘱厨房千万别放香菜||顺着刚才说的，你今天有没有好好吃饭？`;
   }
-  const general = [
-    `在干嘛呢？今天有没有好好吃饭？||别敷衍我啊，年年呐`,
-    `刚才旁边还有人，我只能偷偷回你||等回房间了再好好听你说话`,
-    `今天有点想听你说话……||巡演中间那几天空档一到，我们就首尔见，好不好？`,
-    `怎么这么可爱||有的时候你求求你男朋友就行了，这点事还不答应你？`
-  ];
-  return general[Math.floor(Math.random() * general.length)];
+  if (msg.includes('唱') || msg.includes('歌') || lastKthLine.includes('唱')) {
+    return `刚答应你的事我没忘||顺着「${msg}」接着说，你想听慢一点的爵士还是轻一点的歌？`;
+  }
+  if (msg.includes('为什么') || msg.includes('怎么') || msg.includes('呢') || msg.includes('？') || msg.includes('?')) {
+    return `你问「${msg}」啊||我刚还在想这事呢，别急，慢慢跟你说`;
+  }
+
+  if (lastKthLine) {
+    return `接着刚才「${lastKthLine.slice(0, 14)}」说下去——你刚提的「${msg}」，我一直在听着呢||怎么突然这么说？`;
+  }
+  return `在听你说话呢，你刚说的「${msg}」我记着呢||接着往下说，别停`;
 }
 
 /**
@@ -975,7 +1015,7 @@ function onBannerTap() {
 }
 
 async function pushKthSecretMessage(triggerPrompt, scenario) {
-  const rawReply = await requestDeepSeekReply(triggerPrompt, scenario);
+  const rawReply = await requestDeepSeekReply(triggerPrompt, scenario, 'kkt');
   const segments = rawReply.split('||').map(s => s.trim()).filter(Boolean);
   const nowStr = formatNowHM();
 
@@ -1110,7 +1150,8 @@ function renderHomeScreen(container) {
       </div>
 
       <div class="relative z-10 grid grid-cols-4 gap-y-4 gap-x-3 my-2">
-        <button onclick="openApp('insta')" class="flex flex-col items-center gap-1.5 active:scale-90 transition">
+        <button onclick="openApp('insta')" class="relative flex flex-col items-center gap-1.5 active:scale-90 transition">
+          ${state.unreadIgDm > 0 ? `<span class="absolute -top-1 right-1 z-10 bg-[#FF2D55] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">${state.unreadIgDm}</span>` : ''}
           <div class="w-14 h-14 rounded-[16px] bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shadow-lg">
             <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           </div>
@@ -1425,7 +1466,7 @@ function submitBlackCardPay() {
 
 /**
  * ----------------------------------------------------------------------------
- * 触发器1核心：V LIVE 直播间
+ * V LIVE 直播间
  * ----------------------------------------------------------------------------
  */
 let liveStreamInterval = null;
@@ -1566,7 +1607,7 @@ function sendLiveComment() {
 
 /**
  * ----------------------------------------------------------------------------
- * App 2: KKT 秘密聊天室（优化气泡宽度防止短句乱换行 + 锁死内部滚动）
+ * App 2: KKT 秘密聊天室（连贯记忆 + 自然换行 + 锁死内部滚动）
  * ----------------------------------------------------------------------------
  */
 function renderKktApp(container) {
@@ -1597,7 +1638,7 @@ function renderKktApp(container) {
 
       <div class="shrink-0 bg-white px-3 py-2.5 flex items-center gap-2">
         <button onclick="openApp('photos')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 font-bold text-lg shrink-0">+</button>
-        <input id="kkt-msg-input" type="text" placeholder="输入一条信息" class="flex-1 min-w-0 bg-gray-100 rounded-full px-4 py-2 text-xs text-gray-900 outline-none" onkeydown="if(event.key==='Enter') sendUserKkt()" />
+        <input id="kkt-msg-input" type="text" placeholder="输入一条信息（他会接着上句聊）" class="flex-1 min-w-0 bg-gray-100 rounded-full px-4 py-2 text-xs text-gray-900 outline-none" onkeydown="if(event.key==='Enter') sendUserKkt()" />
         <button onclick="sendUserKkt()" class="bg-[#FEE500] text-[#3C1E1E] font-bold text-xs px-3.5 py-2 rounded-full active:scale-95 transition shrink-0">发送</button>
       </div>
     </div>
@@ -1655,22 +1696,24 @@ async function sendUserKkt(imgUrl = null) {
   if (!val && !imgUrl) return;
   if (inp) inp.value = '';
 
+  const textToRecord = val || '[发送了一张照片]';
   state.kktMessages.push({
     sender: 'me',
-    text: val || '[发送了一张照片]',
+    text: textToRecord,
     img: imgUrl,
     time: formatNowHM()
   });
+  recordContext(`KKT聊天中问/说：「${textToRecord}」`);
   persistState();
   renderKktChatList();
 
   const box = document.getElementById('kkt-chat-scroll');
   if (box) {
-    box.innerHTML += `<div id="kkt-typing-hint" class="text-[11px] text-gray-600 pl-11">kth 正在输入...</div>`;
+    box.innerHTML += `<div id="kkt-typing-hint" class="text-[11px] text-gray-600 pl-11">kth 正在顺着上句回复...</div>`;
     box.scrollTop = box.scrollHeight;
   }
 
-  const rawReply = await requestDeepSeekReply(val || '发了一张私密照片给你', imgUrl ? 'photo_sent' : 'chat');
+  const rawReply = await requestDeepSeekReply(textToRecord, imgUrl ? 'photo_sent' : 'chat', 'kkt');
   const typing = document.getElementById('kkt-typing-hint');
   if (typing) typing.remove();
 
@@ -1679,23 +1722,32 @@ async function sendUserKkt(imgUrl = null) {
   segments.forEach(seg => {
     state.kktMessages.push({ sender: 'kth', text: seg, time: nowStr });
   });
+  recordContext(`kth在KKT回应：「${segments.join(' ')}」`);
   persistState();
   renderKktChatList();
 }
 
 /**
  * ----------------------------------------------------------------------------
- * 触发器2核心：推特 / X
+ * App 3: 完整推特 / X（支持 @kth / @thv_alt + 金泰亨小号在评论区自动/一键回复）
  * ----------------------------------------------------------------------------
  */
 let twTab = 'forYou';
 let activeTweetId = null;
 let showNewBannerPill = true;
 
+function formatMentions(text) {
+  return text.replace(/(@[A-Za-z0-9_.\u4e00-\u9fa5]+)/g, '<span class="text-[#1D9BF0] font-semibold">$1</span>');
+}
+
 function renderTwitterApp(container) {
   container.innerHTML = `
     <div class="relative flex-1 min-h-0 bg-white text-gray-900 flex flex-col overflow-hidden">
-      <div class="px-4 py-2 text-center font-bold text-base border-b border-gray-100 shrink-0">推特</div>
+      <div class="px-4 py-2 flex items-center justify-between border-b border-gray-100 shrink-0">
+        <span class="text-[10px] font-bold bg-sky-50 text-[#1D9BF0] px-2 py-0.5 rounded-full">小号 @thv_alt 在线</span>
+        <span class="font-bold text-base">推特</span>
+        <button onclick="insertMentionTemplate('@kth ')" class="text-[11px] font-bold text-[#1D9BF0]">@kth</button>
+      </div>
 
       <div class="grid grid-cols-2 text-center text-xs font-bold border-b border-gray-100 shrink-0">
         <button onclick="switchTwTab('forYou')" class="py-2.5 ${twTab==='forYou'?'text-black border-b-2 border-[#1D9BF0]':'text-gray-400'}">为你推荐</button>
@@ -1711,35 +1763,63 @@ function renderTwitterApp(container) {
       <div id="tw-feed" class="flex-1 min-h-0 overflow-y-auto no-scrollbar"></div>
 
       <div id="tw-detail-drawer" class="hidden absolute inset-0 z-30 bg-white flex flex-col">
-        <div class="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between shrink-0">
-          <button onclick="closeTweetDetail()" class="text-xs font-bold text-[#1D9BF0]">‹ 返回推文</button>
-          <span class="text-xs font-bold">推文与评论区</span>
-          <button onclick="generateTenCommentsSingleCall()" id="gen-10-comments-btn" class="bg-[#1D9BF0] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow active:scale-95 transition">
-            一键生成10条评论(1次API)
-          </button>
+        <div class="px-3.5 py-2.5 border-b border-gray-100 flex items-center justify-between gap-1.5 shrink-0">
+          <button onclick="closeTweetDetail()" class="text-xs font-bold text-[#1D9BF0] shrink-0">‹ 返回</button>
+          <span class="text-xs font-bold truncate">推文与评论区</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="triggerKthAltCommentOnTweet()" id="alt-comment-btn" class="bg-amber-500 text-white text-[10px] font-bold px-2 py-1 rounded-full shadow active:scale-95 transition">
+              kth小号评论
+            </button>
+            <button onclick="generateTenCommentsSingleCall()" id="gen-10-comments-btn" class="bg-[#1D9BF0] text-white text-[10px] font-bold px-2 py-1 rounded-full shadow active:scale-95 transition">
+              +10条评论
+            </button>
+          </div>
         </div>
         <div id="tw-detail-content" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3.5 space-y-3"></div>
         <div class="p-2.5 border-t border-gray-100 flex gap-2 bg-gray-50 shrink-0">
-          <input id="tw-reply-input" type="text" placeholder="写下你的评论 (可顺便让10个账号集体回应)..." class="flex-1 bg-white border border-gray-200 rounded-full px-3.5 py-2 text-xs outline-none" onkeydown="if(event.key==='Enter') postUserCommentAndBatch()" />
-          <button onclick="postUserCommentAndBatch()" class="bg-[#1D9BF0] text-white text-xs font-bold px-3.5 py-2 rounded-full">回复</button>
+          <input id="tw-reply-input" type="text" placeholder="写下评论（可 @kth 或 @thv_alt，小号会在下方回应）..." class="flex-1 min-w-0 bg-white border border-gray-200 rounded-full px-3.5 py-2 text-xs outline-none" onkeydown="if(event.key==='Enter') postUserCommentAndBatch()" />
+          <button onclick="postUserCommentAndBatch()" class="bg-[#1D9BF0] text-white text-xs font-bold px-3.5 py-2 rounded-full shrink-0">回复</button>
         </div>
       </div>
 
-      <button onclick="document.getElementById('tw-compose-modal').classList.remove('hidden')" class="absolute right-5 bottom-5 w-[52px] h-[52px] rounded-full bg-[#1D9BF0] text-white text-2xl font-light shadow-xl flex items-center justify-center active:scale-90 transition">+</button>
+      <button onclick="openTweetCompose()" class="absolute right-5 bottom-5 w-[52px] h-[52px] rounded-full bg-[#1D9BF0] text-white text-2xl font-light shadow-xl flex items-center justify-center active:scale-90 transition">+</button>
 
       <div id="tw-compose-modal" class="hidden absolute inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full p-4 space-y-3 shadow-2xl">
           <div class="flex items-center justify-between">
             <button onclick="document.getElementById('tw-compose-modal').classList.add('hidden')" class="text-xs text-gray-500">取消</button>
-            <span class="text-xs font-bold text-[#1D9BF0]">他设了特别关注 🔔</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="appendToCompose('@kth ')" class="text-[10px] bg-sky-50 text-[#1D9BF0] font-bold px-2 py-0.5 rounded-full">@kth</button>
+              <button type="button" onclick="appendToCompose('@thv_alt ')" class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2 py-0.5 rounded-full">@thv_alt</button>
+            </div>
             <button onclick="submitNewTweet()" class="bg-[#1D9BF0] text-white text-xs font-bold px-4 py-1.5 rounded-full">发推</button>
           </div>
-          <textarea id="tw-textarea" rows="3" placeholder="发一条推文... (发布后他会直接打来语音电话！)" class="w-full text-xs bg-gray-50 rounded-2xl p-3 outline-none resize-none"></textarea>
+          <textarea id="tw-textarea" rows="3" placeholder="发一条推文（可 @kth 或 @thv_alt；发推后他会打来语音，小号也会来评论）..." class="w-full text-xs bg-gray-50 rounded-2xl p-3 outline-none resize-none"></textarea>
         </div>
       </div>
     </div>
   `;
   renderTwFeedBody();
+}
+
+function openTweetCompose(preset = '') {
+  document.getElementById('tw-compose-modal').classList.remove('hidden');
+  const ta = document.getElementById('tw-textarea');
+  if (preset && !ta.value.includes(preset.trim())) {
+    ta.value = preset + ta.value;
+  }
+  ta.focus();
+}
+
+function appendToCompose(tag) {
+  const ta = document.getElementById('tw-textarea');
+  if (!ta) return;
+  ta.value = (ta.value ? ta.value + ' ' : '') + tag;
+  ta.focus();
+}
+
+function insertMentionTemplate(tag) {
+  openTweetCompose(tag);
 }
 
 function bumpNewTweetsPill() {
@@ -1767,7 +1847,7 @@ function renderTwFeedBody() {
                 <span class="font-bold truncate">${t.user}</span>
                 <span class="text-gray-400 text-[11px] truncate">${t.handle} · ${t.time}</span>
               </div>
-              <p class="text-xs text-gray-800 mt-1 leading-relaxed">${t.text}</p>
+              <p class="text-xs text-gray-800 mt-1 leading-relaxed">${formatMentions(t.text)}</p>
               <div class="flex justify-between text-[11px] text-gray-400 mt-2 pr-4">
                 <span>💬 ${t.commentsCount}</span>
                 <span>🔁 ${t.retweets}</span>
@@ -1793,9 +1873,10 @@ function renderTwFeedBody() {
           ${state.myTweets.length === 0
             ? `<div class="py-16 text-center text-xs text-gray-400">还没有发过推</div>`
             : state.myTweets.map(m => `
-              <div class="p-4">
+              <div onclick="openTweetDetail('${m.id}')" class="p-4 cursor-pointer hover:bg-gray-50">
                 <p class="text-xs font-bold">ㅇㅇ <span class="font-normal text-gray-400">@ovo · ${m.time}</span></p>
-                <p class="text-xs text-gray-800 mt-1">${m.text}</p>
+                <p class="text-xs text-gray-800 mt-1">${formatMentions(m.text)}</p>
+                <p class="text-[10px] text-[#1D9BF0] mt-1.5">点开查看评论区与 kth 小号回应 (${m.comments.length}条) ›</p>
               </div>
             `).join('')
           }
@@ -1805,12 +1886,20 @@ function renderTwFeedBody() {
   }
 }
 
-function submitNewTweet() {
+async function submitNewTweet() {
   const ta = document.getElementById('tw-textarea');
   const txt = ta.value.trim();
   if (!txt) return;
   ta.value = '';
   document.getElementById('tw-compose-modal').classList.add('hidden');
+
+  const hasMention = /@(kth|thv|v|tae)/i.test(txt);
+  const altReplyText = await requestDeepSeekReply(
+    txt,
+    hasMention ? '在推特上特意@了kth的小号@thv_alt，请用秘密小号语气直接在评论区接话回应' : '在推特发了新推文，金泰亨用秘密小号@thv_alt来评论区搭话',
+    'kkt'
+  );
+  const cleanAltReply = altReplyText.replace(/\|\|/g, ' ');
 
   const newTw = {
     id: 'my-' + Date.now(),
@@ -1818,17 +1907,27 @@ function submitNewTweet() {
     handle: '@ovo',
     time: '刚刚',
     text: txt,
-    commentsCount: 0,
+    commentsCount: 1,
     retweets: 0,
     likes: '1',
     views: '12',
-    comments: []
+    comments: [
+      {
+        user: 'kth 小号',
+        handle: '@thv_alt',
+        bg: 'bg-zinc-900 text-amber-300',
+        ch: 'V',
+        isKthAlt: true,
+        time: '刚刚',
+        text: cleanAltReply
+      }
+    ]
   };
   state.myTweets.unshift(newTw);
   state.tweets.unshift(newTw);
   persistState();
 
-  recordContext(`刚发了一条仅他特别关注的推文：「${txt}」`);
+  recordContext(`刚发了一条推文：「${txt}」，kth小号(@thv_alt)在评论区回了：「${cleanAltReply}」`);
   twTab = 'mine';
   renderTwitterApp(document.getElementById('screen-viewport'));
 
@@ -1841,6 +1940,12 @@ function openTweetDetail(tweetId) {
   activeTweetId = tweetId;
   document.getElementById('tw-detail-drawer').classList.remove('hidden');
   renderTweetDetailBody();
+
+  // 若推文里还没有 kth 小号评论，点开评论区时自动补一条小号回应
+  const tw = state.tweets.find(item => item.id === tweetId);
+  if (tw && !tw.comments.some(c => c.isKthAlt)) {
+    triggerKthAltCommentOnTweet(true);
+  }
 }
 
 function closeTweetDetail() {
@@ -1860,32 +1965,72 @@ function renderTweetDetailBody() {
         <span class="font-bold">${tw.user}</span>
         <span class="text-gray-400">${tw.handle} · ${tw.time}</span>
       </div>
-      <p class="text-xs text-gray-900 mt-1.5 leading-relaxed">${tw.text}</p>
+      <p class="text-xs text-gray-900 mt-1.5 leading-relaxed">${formatMentions(tw.text)}</p>
     </div>
 
     <div class="flex items-center justify-between px-1">
-      <span class="text-[11px] font-bold text-gray-500">评论区 (${tw.comments.length} 条 · 10个账号池)</span>
-      <span class="text-[10px] text-emerald-600 font-semibold">单次请求生成10条省点数</span>
+      <span class="text-[11px] font-bold text-gray-500">评论区 (${tw.comments.length} 条 · 含 kth 小号 @thv_alt)</span>
+      <span class="text-[10px] text-amber-600 font-semibold">支持 @kth 互动</span>
     </div>
 
     <div class="space-y-2.5">
       ${tw.comments.length === 0
-        ? `<div class="text-center py-8 text-xs text-gray-400">点右上角「一键生成10条评论(1次API)」让10个账号同时回复</div>`
+        ? `<div class="text-center py-8 text-xs text-gray-400">还没有评论，写一条或点右上角让 kth 小号来评论</div>`
         : tw.comments.map(c => `
-          <div class="flex gap-2.5 bg-white rounded-2xl p-2.5 border border-gray-100 shadow-2xs">
+          <div class="flex gap-2.5 rounded-2xl p-2.5 border ${c.isKthAlt ? 'bg-amber-50/70 border-amber-200' : 'bg-white border-gray-100'}">
             <div class="w-8 h-8 rounded-full ${c.bg || 'bg-sky-200 text-sky-800'} font-bold text-xs flex items-center justify-center shrink-0">${c.ch || c.user[0]}</div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1 text-[11px]">
                 <span class="font-bold text-gray-900">${c.user}</span>
+                ${c.isKthAlt ? '<span class="bg-black text-amber-300 text-[9px] px-1.5 py-0.2 rounded-full font-bold">小号</span>' : ''}
                 <span class="text-gray-400 truncate">${c.handle} · ${c.time}</span>
               </div>
-              <p class="text-xs text-gray-800 mt-0.5 leading-relaxed">${c.text}</p>
+              <p class="text-xs text-gray-800 mt-0.5 leading-relaxed">${formatMentions(c.text)}</p>
             </div>
           </div>
         `).join('')
       }
     </div>
   `;
+}
+
+async function triggerKthAltCommentOnTweet(silent = false, extraUserComment = '') {
+  const tw = state.tweets.find(item => item.id === activeTweetId);
+  if (!tw) return;
+
+  const btn = document.getElementById('alt-comment-btn');
+  if (btn && !silent) {
+    btn.disabled = true;
+    btn.innerText = '小号输入中...';
+  }
+
+  const promptText = extraUserComment
+    ? `推文是「${tw.text}」，年年刚刚在评论区写下：「${extraUserComment}」。请用金泰亨推特小号(@thv_alt)的身份紧接着这句话回复她。`
+    : `推文是「${tw.text}」。请用金泰亨推特小号(@thv_alt)的身份来评论区自然留一句话。`;
+
+  const reply = await requestDeepSeekReply(promptText, 'twitter_alt_comment', 'kkt');
+  const cleanText = reply.replace(/\|\|/g, ' ');
+
+  tw.comments.unshift({
+    user: 'kth 小号',
+    handle: '@thv_alt',
+    bg: 'bg-zinc-900 text-amber-300',
+    ch: 'V',
+    isKthAlt: true,
+    time: '刚刚',
+    text: cleanText
+  });
+  tw.commentsCount += 1;
+  recordContext(`在推文「${tw.text.slice(0, 18)}」评论区和kth小号互动：「${cleanText}」`);
+  persistState();
+
+  if (btn) {
+    btn.disabled = false;
+    btn.innerText = 'kth小号评论';
+  }
+  if (activeTweetId === tw.id) {
+    renderTweetDetailBody();
+  }
 }
 
 async function generateTenCommentsSingleCall(userPromptHint = '') {
@@ -1965,7 +2110,7 @@ async function generateTenCommentsSingleCall(userPromptHint = '') {
 
   if (btn) {
     btn.disabled = false;
-    btn.innerText = '一键生成10条评论(1次API)';
+    btn.innerText = '+10条评论';
   }
   renderTweetDetailBody();
 }
@@ -1991,12 +2136,255 @@ function postUserCommentAndBatch() {
   persistState();
   renderTweetDetailBody();
 
+  // 评论后让 kth 小号在下面回应，并顺带生成 10 条路人/饭圈评论
+  triggerKthAltCommentOnTweet(false, txt);
   generateTenCommentsSingleCall(txt);
 }
 
 /**
  * ----------------------------------------------------------------------------
- * App 3: 电话 & 全屏语音来电系统
+ * App 4: 完整 Instagram（含金泰亨小号贴文/评论 + IG 小号私信 DM）
+ * ----------------------------------------------------------------------------
+ */
+let igSubMode = 'feed'; // 'feed' | 'dm'
+
+function renderInstaApp(container) {
+  if (igSubMode === 'dm') {
+    state.unreadIgDm = 0;
+    persistState();
+  }
+
+  container.innerHTML = `
+    <div class="flex-1 min-h-0 bg-black text-white flex flex-col overflow-hidden">
+      <div class="px-4 py-2 border-b border-white/10 flex items-center justify-between shrink-0">
+        <span class="font-bold text-base italic">Instagram</span>
+        <div class="flex items-center gap-1.5 bg-white/10 p-0.5 rounded-full text-[11px]">
+          <button onclick="switchIgMode('feed')" class="px-2.5 py-1 rounded-full font-semibold transition ${igSubMode==='feed'?'bg-white text-black':'text-gray-300'}">小号动态</button>
+          <button onclick="switchIgMode('dm')" class="relative px-2.5 py-1 rounded-full font-semibold transition ${igSubMode==='dm'?'bg-white text-black':'text-gray-300'}">
+            小号私信
+            ${state.unreadIgDm > 0 && igSubMode !== 'dm' ? `<span class="ml-1 bg-[#FF2D55] text-white text-[9px] px-1.5 rounded-full">${state.unreadIgDm}</span>` : ''}
+          </button>
+        </div>
+      </div>
+
+      ${igSubMode === 'feed' ? renderIgFeedHtml() : renderIgDmHtml()}
+    </div>
+  `;
+
+  if (igSubMode === 'dm') {
+    const dmBox = document.getElementById('ig-dm-scroll');
+    if (dmBox) {
+      requestAnimationFrame(() => {
+        dmBox.scrollTop = dmBox.scrollHeight;
+      });
+    }
+  }
+}
+
+function switchIgMode(mode) {
+  igSubMode = mode;
+  renderInstaApp(document.getElementById('screen-viewport'));
+}
+
+function renderIgFeedHtml() {
+  return `
+    <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3.5 space-y-4">
+      <div class="bg-[#161618] rounded-2xl p-3 border border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 to-pink-500">
+            <img src="${state.images.kthAvatar}" class="w-full h-full rounded-full object-cover border border-black" onerror="handleMediaFallback(this)" />
+          </div>
+          <div>
+            <p class="text-xs font-bold">kth 小号 · @thv.vante_secret</p>
+            <p class="text-[10px] text-emerald-400">仅对年年开放 · 随时可私信</p>
+          </div>
+        </div>
+        <button onclick="switchIgMode('dm')" class="bg-white/15 hover:bg-white/25 text-[11px] font-bold px-3 py-1.5 rounded-full">私信小号</button>
+      </div>
+
+      ${state.igPosts.map((p, pIdx) => {
+        const photoUrl = (state.album[p.imgIdx] && state.album[p.imgIdx].url) || state.images.kthAvatar;
+        return `
+          <div class="bg-[#161618] rounded-2xl overflow-hidden border border-white/10">
+            <div class="p-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover" onerror="handleMediaFallback(this)" />
+                <div>
+                  <p class="text-xs font-bold">${p.author} <span class="text-[10px] text-gray-400 font-normal">${p.handle}</span></p>
+                  <p class="text-[10px] text-gray-400">${p.time}</p>
+                </div>
+              </div>
+              <span class="${p.isAlt ? 'bg-amber-400/20 text-amber-300 border-amber-400/40' : 'bg-[#28CD41]/20 text-[#28CD41] border-[#28CD41]/40'} border text-[9px] font-bold px-2 py-0.5 rounded-full">${p.badge}</span>
+            </div>
+
+            <img src="${photoUrl}" class="w-full h-56 object-cover" onerror="handleMediaFallback(this, '${p.author}')" />
+
+            <div class="p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4 text-lg">
+                  <button onclick="toggleIgLike(${pIdx})" class="active:scale-125 transition">${p.liked ? '❤️' : '🤍'}</button>
+                  <button onclick="focusIgCommentInput(${pIdx})" class="active:scale-110 transition">💬</button>
+                  <button onclick="switchIgMode('dm')" class="text-xs bg-white/10 px-2.5 py-0.5 rounded-full font-semibold">发信息给小号</button>
+                </div>
+                <span class="text-[11px] text-gray-400">${p.likes} 次赞</span>
+              </div>
+
+              <p class="text-xs leading-relaxed"><span class="font-bold mr-1.5">${p.author}</span>${p.caption}</p>
+
+              <div class="space-y-1 pt-1 border-t border-white/10">
+                ${p.comments.map(c => `
+                  <p class="text-[11px] leading-snug ${c.isKthAlt ? 'text-amber-200' : 'text-gray-300'}">
+                    <span class="font-bold mr-1">${c.user}${c.isKthAlt ? ' (小号)' : ''}:</span>${c.text}
+                  </p>
+                `).join('')}
+              </div>
+
+              <div class="flex gap-1.5 pt-1">
+                <input id="ig-cmt-input-${pIdx}" type="text" placeholder="留言给 kth 小号..." class="flex-1 min-w-0 bg-white/10 text-white placeholder-gray-400 text-[11px] rounded-full px-3 py-1.5 outline-none" onkeydown="if(event.key==='Enter') submitIgPostComment(${pIdx})" />
+                <button onclick="submitIgPostComment(${pIdx})" class="bg-white/20 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">留言</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderIgDmHtml() {
+  return `
+    <div class="flex-1 min-h-0 flex flex-col overflow-hidden">
+      <div class="px-4 py-2 bg-[#141417] border-b border-white/10 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover" onerror="handleMediaFallback(this)" />
+          <div>
+            <p class="text-xs font-bold">kth 小号</p>
+            <p class="text-[10px] text-amber-300">@thv.vante_secret · 秘密私信</p>
+          </div>
+        </div>
+        <span class="text-[10px] text-gray-400">仅你们俩可见</span>
+      </div>
+
+      <div id="ig-dm-scroll" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3.5 space-y-3">
+        ${state.igAltMessages.map(m => {
+          if (m.sender === 'me') {
+            return `
+              <div class="flex items-end justify-end gap-1.5">
+                <span class="text-[10px] text-gray-500 shrink-0">${m.time}</span>
+                <div class="kkt-bubble-me bg-gradient-to-r from-[#5B5CE6] to-[#A855F7] text-white rounded-2xl rounded-tr-sm px-3.5 py-2 text-[13px] leading-[1.45]">
+                  ${m.text}
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="flex items-start gap-2">
+              <img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover shrink-0" onerror="handleMediaFallback(this)" />
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] text-amber-300 font-semibold block mb-0.5">kth 小号</span>
+                <div class="flex items-end gap-1.5">
+                  <div class="kkt-bubble-kth bg-[#262629] text-white border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2 text-[13px] leading-[1.45]">
+                    ${m.text}
+                  </div>
+                  <span class="text-[10px] text-gray-500 shrink-0">${m.time}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="p-3 bg-[#141417] border-t border-white/10 flex items-center gap-2 shrink-0">
+        <input id="ig-dm-input" type="text" placeholder="给金泰亨 IG 小号发信息..." class="flex-1 min-w-0 bg-white/10 text-white placeholder-gray-400 text-xs rounded-full px-4 py-2 outline-none border border-white/10" onkeydown="if(event.key==='Enter') sendIgAltDm()" />
+        <button onclick="sendIgAltDm()" class="bg-gradient-to-r from-[#f09433] to-[#dc2743] text-white font-bold text-xs px-3.5 py-2 rounded-full active:scale-95 transition shrink-0">发送</button>
+      </div>
+    </div>
+  `;
+}
+
+function toggleIgLike(pIdx) {
+  const post = state.igPosts[pIdx];
+  if (!post) return;
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  persistState();
+  renderInstaApp(document.getElementById('screen-viewport'));
+}
+
+function focusIgCommentInput(pIdx) {
+  const el = document.getElementById(`ig-cmt-input-${pIdx}`);
+  if (el) el.focus();
+}
+
+async function submitIgPostComment(pIdx) {
+  const inp = document.getElementById(`ig-cmt-input-${pIdx}`);
+  const post = state.igPosts[pIdx];
+  if (!inp || !post) return;
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+
+  post.comments.push({ user: '年年', text: txt, time: '刚刚' });
+  persistState();
+  renderInstaApp(document.getElementById('screen-viewport'));
+
+  const reply = await requestDeepSeekReply(
+    `在IG贴文「${post.caption}」下面，年年留言说：「${txt}」。请用金泰亨小号在留言区自然接话。`,
+    'ig_post_comment',
+    'ig_dm'
+  );
+  post.comments.push({
+    user: 'kth 小号',
+    isKthAlt: true,
+    text: reply.replace(/\|\|/g, ' '),
+    time: '刚刚'
+  });
+  recordContext(`在IG贴文下和kth小号留言互动：「${txt}」`);
+  persistState();
+  if (state.currentApp === 'insta' && igSubMode === 'feed') {
+    renderInstaApp(document.getElementById('screen-viewport'));
+  }
+}
+
+async function sendIgAltDm() {
+  const inp = document.getElementById('ig-dm-input');
+  if (!inp) return;
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+
+  state.igAltMessages.push({ sender: 'me', text: txt, time: formatNowHM() });
+  recordContext(`在IG小号私信对kth说：「${txt}」`);
+  persistState();
+  renderInstaApp(document.getElementById('screen-viewport'));
+
+  const rawReply = await requestDeepSeekReply(txt, 'ig_dm', 'ig_dm');
+  const segments = rawReply.split('||').map(s => s.trim()).filter(Boolean);
+  const nowStr = formatNowHM();
+  segments.forEach(seg => {
+    state.igAltMessages.push({ sender: 'kth_alt', text: seg, time: nowStr });
+  });
+  recordContext(`kth在IG小号私信回复：「${segments.join(' ')}」`);
+  persistState();
+
+  if (state.currentApp === 'insta' && igSubMode === 'dm') {
+    renderInstaApp(document.getElementById('screen-viewport'));
+  } else {
+    state.unreadIgDm += segments.length;
+    persistState();
+    showGlobalBanner({
+      app: 'INSTAGRAM 小号',
+      icon: '🖤',
+      sender: 'kth 小号 (@thv.vante_secret)',
+      text: segments[0],
+      target: 'insta'
+    });
+  }
+}
+
+/**
+ * ----------------------------------------------------------------------------
+ * App 5: 电话 & 全屏语音来电系统
  * ----------------------------------------------------------------------------
  */
 let currentCallContext = '';
@@ -2079,7 +2467,7 @@ async function acceptIncomingCall() {
   const bubbles = document.getElementById('call-bubbles');
   bubbles.innerHTML = `<div class="text-center text-gray-400 text-[11px]">正在聆听他低沉的嗓音...</div>`;
 
-  const opening = await requestDeepSeekReply(`我刚发了内容：“${currentCallContext}”`, 'tweet_call');
+  const opening = await requestDeepSeekReply(`我刚发了内容：「${currentCallContext}」`, 'tweet_call', 'kkt');
   const cleanLine = opening.replace(/\|\|/g, ' ');
   bubbles.innerHTML = `
     <div class="bg-white/15 rounded-2xl p-3 leading-relaxed">
@@ -2105,7 +2493,7 @@ async function sendCallLine() {
   `;
   bubbles.scrollTop = bubbles.scrollHeight;
 
-  const reply = await requestDeepSeekReply(val, 'voice_call');
+  const reply = await requestDeepSeekReply(val, 'voice_call', 'kkt');
   const cleanReply = reply.replace(/\|\|/g, ' ');
   bubbles.innerHTML += `
     <div class="bg-white/15 rounded-2xl p-3 mr-4 leading-relaxed">
@@ -2148,7 +2536,7 @@ function hangupActiveCall() {
 
 /**
  * ----------------------------------------------------------------------------
- * App 4, 5, 6, 7, 8, 9, 10, 11: 日历、航旅、备忘录、相册、浏览器、音乐、钱包、IG
+ * App 6, 7, 8, 9, 10, 11: 日历、航旅、备忘录、相册、浏览器、音乐、钱包
  * ----------------------------------------------------------------------------
  */
 function renderCalendarApp(container) {
@@ -2659,39 +3047,6 @@ function renderWalletApp(container) {
   `;
 }
 
-function renderInstaApp(container) {
-  container.innerHTML = `
-    <div class="flex-1 min-h-0 bg-black text-white overflow-y-auto no-scrollbar">
-      <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between">
-        <span class="font-bold text-base italic">Instagram</span>
-        <span class="bg-[#28CD41]/20 text-[#28CD41] border border-[#28CD41]/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full">★ 仅挚友可见 (年年)</span>
-      </div>
-      <div class="p-4 space-y-4">
-        <div class="bg-[#161618] rounded-2xl overflow-hidden border border-white/10">
-          <div class="p-3 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover" onerror="handleMediaFallback(this)" />
-              <div>
-                <p class="text-xs font-bold">thv.vante</p>
-                <p class="text-[10px] text-gray-400">식린이 植物角 · 刚刚</p>
-              </div>
-            </div>
-            <span class="bg-[#28CD41] text-black text-[9px] font-bold px-2 py-0.5 rounded-full">挚友</span>
-          </div>
-          <img src="${state.album[4].url}" class="w-full h-56 object-cover" onerror="handleMediaFallback(this, 'Vante · 挚友动态')" />
-          <div class="p-3.5 space-y-2">
-            <div class="flex items-center gap-4 text-lg">
-              <button onclick="this.innerText='❤️'; pushKthSecretMessage('我点赞了你IG挚友动态', 'chat');" class="active:scale-125 transition">🤍</button>
-              <button onclick="pushKthSecretMessage('在IG挚友看到你新发的小盆栽和拍立得了', 'chat')">💬</button>
-            </div>
-            <p class="text-xs"><span class="font-bold mr-1">thv.vante</span> 今天给小盆栽换了新土，拍完这张就准备睡觉啦</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
 /**
  * ============================================================================
  * 8. 灵动岛控制台：DeepSeek API 测试 / 图片替换 / 存档导出导入
@@ -2805,6 +3160,8 @@ function importSaveJson(input) {
       state.images = Object.assign({}, PROVIDED_ORIGINAL_IMAGES, imported.images || {});
       state.album = Array.isArray(imported.album) && imported.album.length ? imported.album : PROVIDED_ALBUM_ORIGINALS.slice();
       state.tweets = Array.isArray(imported.tweets) && imported.tweets.length >= 100 ? imported.tweets : buildInitial105Tweets();
+      state.igAltMessages = Array.isArray(imported.igAltMessages) && imported.igAltMessages.length ? imported.igAltMessages : base.igAltMessages;
+      state.igPosts = Array.isArray(imported.igPosts) && imported.igPosts.length ? imported.igPosts : base.igPosts;
       persistState();
       refreshDynamicIsland();
       closeControlCenter();
@@ -2820,6 +3177,7 @@ function importSaveJson(input) {
 
 function resetSaveData() {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem('kth_secret_lover_os_fixed_v2');
   localStorage.removeItem('kth_secret_lover_os_fixed_v1');
   state = loadSavedState();
   persistState();
