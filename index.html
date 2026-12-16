@@ -32,7 +32,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* 兼容手机与平板视口，保持固定比例与居中框体 */
     .iphone-shell {
       width: 100vw;
       height: 100dvh;
@@ -328,7 +327,6 @@ function handleMediaFallback(imgEl, badgeText = '') {
   }
 }
 
-// 生成夜间狗仔偷拍模糊抓拍图（Data URL，永远有效）
 function generatePaparazziSnapshotDataUrl(spotName = '首尔深夜街头', timeLabel = '01:42 AM') {
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
@@ -343,25 +341,19 @@ function generatePaparazziSnapshotDataUrl(spotName = '首尔深夜街头', timeL
       </filter>
     </defs>
     <rect width="640" height="360" fill="url(#streetGlow)"/>
-    <!-- 远景路灯与车灯虚化光斑 -->
     <circle cx="115" cy="92" r="24" fill="#fbbf24" opacity="0.22" filter="url(#paparazziBlur)"/>
     <circle cx="520" cy="84" r="30" fill="#38bdf8" opacity="0.18" filter="url(#paparazziBlur)"/>
     <circle cx="485" cy="210" r="18" fill="#ef4444" opacity="0.32" filter="url(#paparazziBlur)"/>
     <rect x="40" y="185" width="560" height="175" fill="#090d16" opacity="0.72"/>
-    <!-- 模糊双人并肩背影轮廓（戴鸭舌帽的高挑男生 + 旁边的女生） -->
     <g filter="url(#paparazziBlur)" opacity="0.88">
-      <!-- 男生鸭舌帽与宽肩风衣剪影 -->
       <ellipse cx="290" cy="148" rx="22" ry="13" fill="#1e293b"/>
       <path d="M272 145 L318 148 L312 153 L274 151 Z" fill="#0f172a"/>
       <circle cx="288" cy="162" r="15" fill="#cbd5e1" opacity="0.35"/>
       <path d="M248 295 Q252 184 288 182 Q325 184 332 295 Z" fill="#111827"/>
-      <!-- 女生并肩剪影 -->
       <circle cx="352" cy="176" r="13" fill="#e2e8f0" opacity="0.38"/>
       <path d="M324 295 Q328 196 352 194 Q378 196 382 295 Z" fill="#1f2937"/>
-      <!-- 靠近的手部轮廓 -->
       <ellipse cx="322" cy="242" rx="11" ry="7" fill="#fde68a" opacity="0.32"/>
     </g>
-    <!-- 狗仔长焦取景框与时间水印 -->
     <rect x="18" y="18" width="604" height="324" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="12 8"/>
     <circle cx="38" cy="38" r="5" fill="#ef4444"/>
     <text x="50" y="42" fill="#f8fafc" font-family="monospace" font-size="13" opacity="0.85">REC · ZOOM 8.4x · ${timeLabel}</text>
@@ -370,7 +362,6 @@ function generatePaparazziSnapshotDataUrl(spotName = '首尔深夜街头', timeL
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
-// 生成一张带文字描述的干净胶片卡片图（用于用户选择“新建描述卡”发图时）
 function generateCustomDescPhotoDataUrl(descText = '此刻的画面') {
   const safeText = descText.slice(0, 26).replace(/[<>&"']/g, '');
   const svg = `
@@ -418,7 +409,91 @@ const PROVIDED_ALBUM_ORIGINALS = [
 
 /**
  * ============================================================================
- * 2. 55 条直播间弹幕库 & 105 条推文库 & 10 个评论账号池
+ * 2. 购物分类与每类 12 件精选商品库（主打一个买买买爽）
+ * ============================================================================
+ */
+const SHOPPING_CATALOG = [
+  {
+    id: 'olive_young',
+    name: 'Olive Young 扫货',
+    emoji: '🧴',
+    items: [
+      { id: 'oy-1', name: '积雪草修护高能精华液 50ml', price: 168, tag: '爆款修护', emoji: '💧' },
+      { id: 'oy-2', name: '红参熬夜急救贴片面膜 10片装', price: 129, tag: '圣水热销', emoji: '🎭' },
+      { id: 'oy-3', name: '清透水光气垫粉饼 #21象牙白', price: 215, tag: '天生好皮', emoji: '✨' },
+      { id: 'oy-4', name: '极细自动眉笔 + 卧蚕阴影双头笔', price: 88, tag: '彩妆必入', emoji: '✏️' },
+      { id: 'oy-5', name: '冰感防晒棒 SPF50+ PA++++', price: 112, tag: '不粘腻', emoji: '☀️' },
+      { id: 'oy-6', name: '乳木果香氛护手霜三支礼盒', price: 136, tag: '随身香', emoji: '🤲' },
+      { id: 'oy-7', name: '氨基酸温和洁面啫喱 200ml', price: 95, tag: '洗完不拔干', emoji: '🫧' },
+      { id: 'oy-8', name: '鱼腥草舒缓湿敷爽肤水 300ml', price: 148, tag: '镇静退红', emoji: '🌿' },
+      { id: 'oy-9', name: '镜面水光嘟嘟唇釉 #04玫瑰豆沙', price: 92, tag: '韩系水光', emoji: '💋' },
+      { id: 'oy-10', name: '维C焕亮精华安瓶 30ml', price: 185, tag: '提亮去暗沉', emoji: '🍋' },
+      { id: 'oy-11', name: '头皮清爽海盐去角质精华', price: 156, tag: '蓬松颅顶', emoji: '🌊' },
+      { id: 'oy-12', name: '蜂蜜滋养夜间修护唇膜', price: 79, tag: '睡前厚敷', emoji: '🍯' }
+    ]
+  },
+  {
+    id: 'scent_care',
+    name: '小众香氛个护',
+    emoji: '🕯️',
+    items: [
+      { id: 'sc-1', name: '维吉尼亚雪松木质香氛蜡烛', price: 268, tag: 'VANTE同款调', emoji: '🕯️' },
+      { id: 'sc-2', name: '午夜无花果与黑茶淡香水 50ml', price: 420, tag: '清冷木质', emoji: ' perfume'.trim() === 'perfume' ? '🍾' : '🍾' },
+      { id: 'sc-3', name: '黑胶唱片造型扩香石套装', price: 198, tag: '书桌氛围', emoji: '💿' },
+      { id: 'sc-4', name: '丝滑羊绒感身体乳 250ml', price: 165, tag: '留香一晚', emoji: '🧴' },
+      { id: 'sc-5', name: '晚安薰衣草与洋甘菊枕边喷雾', price: 118, tag: '助眠安神', emoji: '🌙' },
+      { id: 'sc-6', name: '山茶花顺滑护发精油 100ml', price: 158, tag: '发丝光泽', emoji: '✨' },
+      { id: 'sc-7', name: '柚子清香蒸汽温热眼罩 14片', price: 78, tag: '缓解眼疲劳', emoji: '👀' },
+      { id: 'sc-8', name: '琥珀香草沐浴油 200ml', price: 210, tag: '洗完滑溜溜', emoji: '🛁' },
+      { id: 'sc-9', name: '冷杉与雨后青苔车载香薰', price: 142, tag: '兜风专属', emoji: '🚗' },
+      { id: 'sc-10', name: '白桃乌龙细腻手部磨砂膏', price: 109, tag: '柔嫩双手', emoji: '🍑' },
+      { id: 'sc-11', name: '大马士革玫瑰保湿定妆喷雾', price: 132, tag: '随时补水', emoji: '🌹' },
+      { id: 'sc-12', name: '白茶与雪松卧室室内香氛', price: 175, tag: '干净高级', emoji: '🍃' }
+    ]
+  },
+  {
+    id: 'tour_goods',
+    name: '巡演胶片周边',
+    emoji: '🎞️',
+    items: [
+      { id: 'tg-1', name: 'OFFICIAL LIGHT STICK VER.4', price: 389, tag: '巡演必备', emoji: '🪄' },
+      { id: 'tg-2', name: '富士拍立得相纸 20张超值装', price: 128, tag: '随时拍', emoji: '📸' },
+      { id: 'tg-3', name: 'Kodak 复古35mm彩色胶卷 3卷装', price: 165, tag: '胶片颗粒感', emoji: '🎞️' },
+      { id: 'tg-4', name: '巡演大容量米白帆布托特包', price: 159, tag: '能装超能装', emoji: '👜' },
+      { id: 'tg-5', name: 'ARIRANG 金属珐琅徽章 4枚套', price: 118, tag: '别在包上', emoji: '🏅' },
+      { id: 'tg-6', name: '像素博美犬毛绒钥匙扣挂件', price: 96, tag: '可爱爆击', emoji: '🐶' },
+      { id: 'tg-7', name: '世界巡演精装幕后写真画册', price: 248, tag: '收藏级', emoji: '📖' },
+      { id: 'tg-8', name: '演唱会应援纯棉毛巾', price: 105, tag: '现场挥舞', emoji: '🧣' },
+      { id: 'tg-9', name: '真皮迷你卡套零钱包', price: 135, tag: '轻便出门', emoji: '💳' },
+      { id: 'tg-10', name: '老式胶片相机斜挎保护包', price: 149, tag: '防摔复古', emoji: '📷' },
+      { id: 'tg-11', name: '演唱会高保真降噪耳塞', price: 169, tag: '保护听力', emoji: '🎧' },
+      { id: 'tg-12', name: '首尔与巡演城市纪念明信片册', price: 88, tag: '手账素材', emoji: '💌' }
+    ]
+  },
+  {
+    id: 'snacks_sweet',
+    name: '深夜零食甜品',
+    emoji: '🍓',
+    items: [
+      { id: 'sn-1', name: '首尔草莓牛奶 6盒装', price: 72, tag: '深夜最爱', emoji: '🍓' },
+      { id: 'sn-2', name: '韩式玫瑰奶酪辣炒年糕杯', price: 58, tag: '宵夜快乐', emoji: '🍲' },
+      { id: 'sn-3', name: '海盐焦糖黄油酥脆饼干', price: 66, tag: '配咖啡绝了', emoji: '🍪' },
+      { id: 'sn-4', name: '宇治抹茶生巧克力礼盒', price: 118, tag: '入口即化', emoji: '🍫' },
+      { id: 'sn-5', name: '冷萃冰美式浓缩咖啡液 12颗', price: 99, tag: '清晨清醒', emoji: '🧊' },
+      { id: 'sn-6', name: '芝麻香脆海苔片 8包装', price: 54, tag: '追剧停不下', emoji: '🍘' },
+      { id: 'sn-7', name: '白桃气泡苏打水 6罐装', price: 64, tag: '清爽解腻', emoji: '🥂' },
+      { id: 'sn-8', name: '浓郁芝士玉米球大包装', price: 48, tag: '手指沾满芝士', emoji: '🧀' },
+      { id: 'sn-9', name: '72%可可黑巧克力砖', price: 82, tag: '微苦回甘', emoji: '🟫' },
+      { id: 'sn-10', name: '蜂蜜黄油薯片家庭分享装', price: 52, tag: '经典永远神', emoji: '🥔' },
+      { id: 'sn-11', name: '马斯卡彭提拉米苏小蛋糕', price: 89, tag: '甜品治愈', emoji: '🍰' },
+      { id: 'sn-12', name: '韩式香甜红豆汤速食杯', price: 62, tag: '冬天暖胃', emoji: '🫘' }
+    ]
+  }
+];
+
+/**
+ * ============================================================================
+ * 3. 55 条直播间弹幕库 & 105 条推文库 & 10 个评论账号池
  * ============================================================================
  */
 const LIVE_DANMAKU_55 = [
@@ -545,10 +620,10 @@ function buildInitial105Tweets() {
 
 /**
  * ============================================================================
- * 3. 全局持久化存档与初始状态
+ * 4. 全局持久化存档与初始状态
  * ============================================================================
  */
-const STORAGE_KEY = 'kth_secret_lover_os_fixed_v5';
+const STORAGE_KEY = 'kth_secret_lover_os_fixed_v6';
 
 const DEFAULT_DATE_SPOTS = [
   {
@@ -670,6 +745,7 @@ const DEFAULT_STATE = {
       spotted: false
     }
   ],
+  cartItems: [],
   pendingLeakEvent: null,
   callLogs: [
     { name: 'kth', detail: '来电 · 通话 0:32', time: '2026.12.15 23:52' }
@@ -721,6 +797,7 @@ let state = loadSavedState();
 function loadSavedState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem('kth_secret_lover_os_fixed_v5')
       || localStorage.getItem('kth_secret_lover_os_fixed_v4')
       || localStorage.getItem('kth_secret_lover_os_fixed_v3')
       || localStorage.getItem('kth_secret_lover_os_fixed_v2')
@@ -736,6 +813,7 @@ function loadSavedState() {
       merged.igPosts = Array.isArray(parsed.igPosts) && parsed.igPosts.length ? parsed.igPosts : base.igPosts;
       merged.dateSpots = Array.isArray(parsed.dateSpots) && parsed.dateSpots.length ? parsed.dateSpots : DEFAULT_DATE_SPOTS.slice();
       merged.dateLogs = Array.isArray(parsed.dateLogs) ? parsed.dateLogs : base.dateLogs;
+      merged.cartItems = Array.isArray(parsed.cartItems) ? parsed.cartItems : [];
       merged.jealousState = Object.assign({}, base.jealousState, parsed.jealousState || {});
       return merged;
     }
@@ -770,7 +848,7 @@ function formatNowHM() {
 
 /**
  * ============================================================================
- * 4. 吃醋检测 + 哄一哄状态 + “旁边有金泰亨的手”线索检测
+ * 5. 吃醋检测 + 哄一哄状态 + “旁边有金泰亨的手”线索检测
  * ============================================================================
  */
 function detectMentionedOthers(text) {
@@ -839,7 +917,7 @@ function updateJealousState(text, sourceApp) {
 
 /**
  * ============================================================================
- * 5. DeepSeek API 与金泰亨完整人设引擎（看图描述识别 + 吃醋哄人 + 爆料安抚）
+ * 6. DeepSeek API 与金泰亨完整人设引擎
  * ============================================================================
  */
 const KTH_SYSTEM_PROMPT = `你现在完全扮演防弹少年团（BTS）的金泰亨（V / kth）。你和用户“年岁”是绝对保密的地下恋人关系，全世界（包括粉丝、媒体、公司甚至其他人）都不知道你们在恋爱。
@@ -957,7 +1035,6 @@ function getOfflinePersonaReply(msg, scenario, recentChat = '') {
     return `嗯，我在听呢，没有不理你||只是想到你刚才还惦记着${j.target || '别人'}，语气就有点提不起来||……你就不打算哄我一下吗？`;
   }
 
-  // 针对图片画面描述的专门自然回应
   const descMatch = msg.match(/画面描述[:：]\s*([^\]」]+)/);
   if (descMatch) {
     const desc = descMatch[1].trim();
@@ -971,7 +1048,7 @@ function getOfflinePersonaReply(msg, scenario, recentChat = '') {
     return `在「${msg}」这样安静待着真舒服，不用戴口罩遮得严严实实，也能一直看着你`;
   }
   if (scenario === 'black_card') {
-    return `手机刚跳出扣款提醒，一看是你刷的卡||喜欢就拿着买，不用跟我客气`;
+    return `手机刚跳出扣款提醒，一看是你买的东西刷的卡||喜欢就尽管拿去买，不用跟我客气`;
   }
   if (scenario === 'flight_booked') {
     return `航旅行程看到了，12月22日首尔见面是吧？||那天我去接你，不许跟任何人说，听到了吗`;
@@ -988,7 +1065,7 @@ function getOfflinePersonaReply(msg, scenario, recentChat = '') {
 
 /**
  * ============================================================================
- * 6. 锁屏、密码解锁与全局推送通知系统
+ * 7. 锁屏、密码解锁与全局推送通知系统
  * ============================================================================
  */
 let enteredPasscode = '';
@@ -1220,7 +1297,7 @@ async function pushKthSecretMessage(triggerPrompt, scenario) {
 
 /**
  * ============================================================================
- * 7. 主屏幕与各款原生 App 路由（新增「约会」App）
+ * 8. 主屏幕与各款原生 App 路由（新增「购物」App）
  * ============================================================================
  */
 function openApp(appId) {
@@ -1259,6 +1336,7 @@ function openApp(appId) {
     case 'calendar': renderCalendarApp(viewport); break;
     case 'flight': renderFlightApp(viewport); break;
     case 'wallet': renderWalletApp(viewport); break;
+    case 'shopping': renderShoppingApp(viewport); break;
     case 'phone': renderPhoneApp(viewport); break;
     case 'notes': renderNotesApp(viewport); break;
     case 'photos': renderPhotosApp(viewport); break;
@@ -1320,10 +1398,10 @@ function renderHomeScreen(container) {
         <span>日历</span>
       </div>
 
-      <div class="relative z-10 grid grid-cols-4 gap-y-3.5 gap-x-3 my-1.5">
+      <div class="relative z-10 grid grid-cols-4 gap-y-3 gap-x-3 my-1">
         <button onclick="openApp('insta')" class="relative flex flex-col items-center gap-1 active:scale-90 transition">
           ${state.unreadIgDm > 0 ? `<span class="absolute -top-1 right-1 z-10 bg-[#FF2D55] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">${state.unreadIgDm}</span>` : ''}
-          <div class="w-13 h-13 w-[52px] h-[52px] rounded-[15px] bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shadow-lg">
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shadow-lg">
             <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           </div>
           <span class="text-[10px] text-white font-medium drop-shadow">Instagram</span>
@@ -1331,7 +1409,7 @@ function renderHomeScreen(container) {
 
         <button onclick="openApp('weverse')" class="relative flex flex-col items-center gap-1 active:scale-90 transition">
           <span class="absolute -top-1.5 right-0.5 z-10 bg-[#FF3B30] text-white text-[8px] font-extrabold px-1.5 py-0.5 rounded-full shadow">LIVE</span>
-          <div class="w-[52px] h-[52px] rounded-[15px] bg-[#141726] flex items-center justify-center shadow-lg border border-white/10">
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-[#141726] flex items-center justify-center shadow-lg border border-white/10">
             <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
           </div>
           <span class="text-[10px] text-white font-medium drop-shadow">官咖</span>
@@ -1339,40 +1417,37 @@ function renderHomeScreen(container) {
 
         <button onclick="openApp('twitter')" class="relative flex flex-col items-center gap-1 active:scale-90 transition">
           ${state.pendingLeakEvent ? `<span class="absolute -top-1 right-1 z-10 bg-amber-400 text-black text-[8px] font-extrabold px-1.5 py-0.5 rounded-full shadow animate-bounce">爆</span>` : ''}
-          <div class="w-[52px] h-[52px] rounded-[15px] bg-[#111111] flex items-center justify-center shadow-lg border border-white/15">
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-[#111111] flex items-center justify-center shadow-lg border border-white/15">
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
           </div>
           <span class="text-[10px] text-white font-medium drop-shadow">推特</span>
         </button>
 
-        <!-- 新增原生 App：秘密约会 -->
         <button onclick="openApp('date')" class="relative flex flex-col items-center gap-1 active:scale-90 transition">
-          <div class="w-[52px] h-[52px] rounded-[15px] bg-gradient-to-br from-[#FF5E7E] via-[#D946EF] to-[#7C3AED] flex items-center justify-center shadow-lg border border-white/20">
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-gradient-to-br from-[#FF5E7E] via-[#D946EF] to-[#7C3AED] flex items-center justify-center shadow-lg border border-white/20">
             <span class="text-xl">🥂</span>
           </div>
           <span class="text-[10px] text-white font-medium drop-shadow">约会</span>
         </button>
 
-        <button onclick="openApp('wallet')" class="flex flex-col items-center gap-1 active:scale-90 transition">
-          <div class="w-[52px] h-[52px] rounded-[15px] bg-[#1c1c1e] flex items-center justify-center shadow-lg border border-white/10">
-            <div class="w-7 h-5 rounded-md bg-white flex flex-col overflow-hidden">
-              <div class="h-1.5 bg-[#007AFF]"></div>
-              <div class="h-1.5 bg-[#FF9500]"></div>
-              <div class="h-1.5 bg-[#34C759]"></div>
-            </div>
+        <!-- 新增原生 App：购物 -->
+        <button onclick="openApp('shopping')" class="relative flex flex-col items-center gap-1 active:scale-90 transition">
+          ${state.cartItems.length > 0 ? `<span class="absolute -top-1 right-1 z-10 bg-[#FF2D55] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">${state.cartItems.length}</span>` : ''}
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-gradient-to-br from-[#FF9A3C] via-[#FF5E62] to-[#E11D48] flex items-center justify-center shadow-lg border border-white/20">
+            <span class="text-xl">🛍️</span>
           </div>
-          <span class="text-[10px] text-white font-medium drop-shadow">钱包</span>
+          <span class="text-[10px] text-white font-medium drop-shadow">购物</span>
         </button>
 
         <button onclick="openApp('flight')" class="flex flex-col items-center gap-1 active:scale-90 transition">
-          <div class="w-[52px] h-[52px] rounded-[15px] bg-[#28CD41] flex items-center justify-center shadow-lg">
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-[#28CD41] flex items-center justify-center shadow-lg">
             <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
           </div>
           <span class="text-[10px] text-white font-medium drop-shadow">航旅</span>
         </button>
 
         <button onclick="openApp('notes')" class="flex flex-col items-center gap-1 active:scale-90 transition">
-          <div class="w-[52px] h-[52px] rounded-[15px] bg-white flex flex-col overflow-hidden shadow-lg">
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-white flex flex-col overflow-hidden shadow-lg">
             <div class="h-3 bg-[#FFCC00] w-full"></div>
             <div class="flex-1 flex flex-col justify-center gap-1 px-2.5">
               <div class="h-[1.5px] bg-gray-300 w-full"></div>
@@ -1384,7 +1459,7 @@ function renderHomeScreen(container) {
         </button>
 
         <button onclick="openApp('photos')" class="flex flex-col items-center gap-1 active:scale-90 transition">
-          <div class="w-[52px] h-[52px] rounded-[15px] bg-white flex items-center justify-center shadow-lg">
+          <div class="w-[50px] h-[50px] rounded-[15px] bg-white flex items-center justify-center shadow-lg">
             <svg class="w-7 h-7" viewBox="0 0 24 24">
               <circle cx="12" cy="6" r="3" fill="#FF3B30" opacity="0.85"/>
               <circle cx="17" cy="9" r="3" fill="#FF9500" opacity="0.85"/>
@@ -1415,8 +1490,12 @@ function renderHomeScreen(container) {
           <svg class="w-6 h-6 text-[#3C1E1E]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-5.52 0-10 3.58-10 8 0 2.86 1.88 5.36 4.71 6.76-.16.58-.59 2.13-.68 2.47-.11.41.15.4.32.29.13-.09 2.11-1.43 2.96-2.01.87.13 1.77.2 2.69.2 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
         </button>
 
-        <button onclick="openApp('safari')" class="w-[50px] h-[50px] rounded-[15px] bg-gradient-to-b from-[#32ADE6] to-[#007AFF] flex items-center justify-center shadow-md active:scale-90 transition">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/></svg>
+        <button onclick="openApp('wallet')" class="w-[50px] h-[50px] rounded-[15px] bg-[#1c1c1e] flex items-center justify-center shadow-md border border-white/15 active:scale-90 transition">
+          <div class="w-7 h-5 rounded-md bg-white flex flex-col overflow-hidden">
+            <div class="h-1.5 bg-[#007AFF]"></div>
+            <div class="h-1.5 bg-[#FF9500]"></div>
+            <div class="h-1.5 bg-[#34C759]"></div>
+          </div>
         </button>
 
         <button onclick="openApp('music')" class="w-[50px] h-[50px] rounded-[15px] bg-gradient-to-b from-[#FF5E7E] to-[#FF2D55] flex items-center justify-center shadow-md active:scale-90 transition">
@@ -1429,361 +1508,183 @@ function renderHomeScreen(container) {
 
 /**
  * ----------------------------------------------------------------------------
- * 全新 App：「约会（Secret Date）」+ 概率被拍 + 单次 API 生成爆料图 & 20条评论 + 公关化解 + 金泰亨安抚
+ * 全新 App：「购物」App（多分类 + 每类 12 件商品 + 爽快加购/一键扫货/刷卡结算）
  * ----------------------------------------------------------------------------
  */
-let activeDateSpot = null;
-let activeDateChat = [];
+let activeShopCatIndex = 0;
 
-function renderDateApp(container) {
-  if (activeDateSpot) {
-    renderActiveDateScene(container);
-    return;
-  }
+function renderShoppingApp(container) {
+  const cat = SHOPPING_CATALOG[activeShopCatIndex] || SHOPPING_CATALOG[0];
+  const cartTotal = state.cartItems.reduce((sum, it) => sum + Number(it.price || 0), 0);
 
   container.innerHTML = `
-    <div class="relative flex-1 min-h-0 bg-[#100d18] text-white flex flex-col overflow-hidden">
-      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between shrink-0 bg-gradient-to-r from-[#23152c] to-[#13111c]">
+    <div class="relative flex-1 min-h-0 bg-[#F4F4F7] text-gray-900 flex flex-col overflow-hidden">
+      <div class="px-4 py-2.5 bg-white border-b border-gray-100 flex items-center justify-between shrink-0">
         <div>
-          <h2 class="font-bold text-base flex items-center gap-1.5">🥂 秘密约会 · Secret Date</h2>
-          <p class="text-[10px] text-pink-200/80">选择或自定义约会地 · 出门有概率被路人拍到并公关化解</p>
+          <h2 class="text-base font-extrabold flex items-center gap-1">🛍️ 快乐购物中心</h2>
+          <p class="text-[10px] text-gray-400">4大分类 · 每类12件好物 · 主打一个买买买爽</p>
         </div>
-        <button onclick="openCustomDateSpotModal()" class="bg-pink-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow active:scale-95 transition">
-          + 自定义地点
+        <button onclick="openCartCheckoutModal()" class="bg-black text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow active:scale-95 transition">
+          🛒 袋子 (${state.cartItems.length}) · ¥${cartTotal}
         </button>
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-4 space-y-3.5">
-        ${state.pendingLeakEvent ? `
-          <div onclick="openApp('twitter')" class="bg-amber-500/20 border border-amber-400/50 rounded-2xl p-3 flex items-center justify-between cursor-pointer">
-            <div>
-              <p class="text-xs font-bold text-amber-300">⚠️ 刚刚约会路人抓拍已在推特刷出！</p>
-              <p class="text-[10px] text-amber-100/80 mt-0.5">点击去推特看爆料图与20条评论（公关已妥善处理）</p>
-            </div>
-            <span class="text-xs font-bold text-amber-300">查看 ›</span>
-          </div>
-        ` : ''}
+      <!-- 分类切换栏 -->
+      <div class="px-3 py-2 bg-white border-b border-gray-100 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        ${SHOPPING_CATALOG.map((c, idx) => `
+          <button onclick="switchShopCategory(${idx})" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition ${idx === activeShopCatIndex ? 'bg-[#FF2D55] text-white shadow' : 'bg-gray-100 text-gray-700'}">
+            ${c.emoji} ${c.name}
+          </button>
+        `).join('')}
+      </div>
 
-        <p class="text-[11px] font-bold text-gray-400">选择今晚和 kth 偷偷见面的地点</p>
-        <div class="space-y-2.5">
-          ${state.dateSpots.map((sp, idx) => `
-            <div class="bg-[#1b1726] rounded-2xl p-3.5 border border-white/10 space-y-2">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h4 class="text-sm font-bold text-white">${sp.name}</h4>
-                  <p class="text-[10px] text-pink-300 mt-0.5">${sp.area}</p>
+      <!-- 分类爽点快捷条 -->
+      <div class="px-3.5 py-2 flex items-center justify-between bg-rose-50/70 border-b border-rose-100 shrink-0">
+        <span class="text-[11px] font-bold text-rose-700">${cat.emoji} ${cat.name}（共 ${cat.items.length} 件）</span>
+        <button onclick="buyAllInCurrentCategory()" class="bg-gradient-to-r from-[#FF2D55] to-[#FF7A00] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow active:scale-95 transition">
+          ⚡ 本类12件全扫进袋
+        </button>
+      </div>
+
+      <!-- 商品列表 -->
+      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3 space-y-2 pb-20">
+        ${cat.items.map((item, iIdx) => {
+          const countInCart = state.cartItems.filter(c => c.id === item.id).length;
+          return `
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-gray-100 flex items-center justify-between gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-xl shrink-0 border border-rose-100">
+                ${item.emoji}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[9px] font-bold bg-rose-100 text-rose-600 px-1.5 py-0.5 rounded">${item.tag}</span>
+                  ${countInCart > 0 ? `<span class="text-[9px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">已选 ×${countInCart}</span>` : ''}
                 </div>
-                <button onclick="startSecretDate(${idx})" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow active:scale-95 transition shrink-0">
-                  出发约会
-                </button>
+                <p class="text-xs font-bold text-gray-900 truncate mt-0.5">${item.name}</p>
+                <p class="text-xs font-extrabold text-[#FF2D55] mt-0.5">¥${item.price}.00</p>
               </div>
-              <p class="text-xs text-gray-300 leading-relaxed">${sp.vibe}</p>
+              <button onclick="addSingleShopItem(${iIdx})" class="bg-[#FF2D55] active:bg-rose-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow shrink-0 active:scale-95 transition">
+                + 加购
+              </button>
             </div>
-          `).join('')}
-        </div>
-
-        <p class="text-[11px] font-bold text-gray-400 pt-2">近期秘密约会记录</p>
-        <div class="space-y-2 pb-4">
-          ${state.dateLogs.map(log => `
-            <div class="bg-white/5 rounded-2xl p-3 border border-white/10 text-xs">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-pink-200">${log.spotName}</span>
-                <span class="text-[10px] ${log.spotted ? 'text-amber-300' : 'text-emerald-400'}">${log.spotted ? '曾被路人拍到·已公关化解' : '完美隐蔽'} · ${log.time}</span>
-              </div>
-              <p class="text-[11px] text-gray-300 mt-1">${log.summary}</p>
-            </div>
-          `).join('')}
-        </div>
+          `;
+        }).join('')}
       </div>
 
-      <!-- 自定义约会地点弹窗 -->
-      <div id="custom-spot-modal" class="hidden absolute inset-0 z-40 bg-black/75 flex items-center justify-center p-4">
-        <div class="bg-[#1e1b29] border border-white/15 rounded-3xl w-full p-4 space-y-3">
-          <h3 class="text-sm font-bold text-center">✨ 自定义秘密约会地点</h3>
-          <div>
-            <label class="block text-[11px] text-gray-400 mb-1">地点名称</label>
-            <input id="new-spot-name" type="text" placeholder="例如：济州岛海边深夜民宿 / 东京涩谷拉面店" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-gray-400 mb-1">所在城市 / 区域</label>
-            <input id="new-spot-area" type="text" placeholder="例如：济州岛 · 涯月邑海岸" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-gray-400 mb-1">约会氛围与画面细节</label>
-            <textarea id="new-spot-vibe" rows="2" placeholder="描述你们在这里做什么、周围光线和细节..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none resize-none"></textarea>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button onclick="document.getElementById('custom-spot-modal').classList.add('hidden')" class="py-2 rounded-xl bg-white/10 text-xs">取消</button>
-            <button onclick="saveCustomDateSpot()" class="py-2 rounded-xl bg-pink-500 text-white text-xs font-bold">保存地点</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function openCustomDateSpotModal() {
-  document.getElementById('custom-spot-modal').classList.remove('hidden');
-}
-
-function saveCustomDateSpot() {
-  const name = document.getElementById('new-spot-name').value.trim();
-  const area = document.getElementById('new-spot-area').value.trim() || '秘密目的地';
-  const vibe = document.getElementById('new-spot-vibe').value.trim() || '避开所有镜头的二人世界，安静聊着天。';
-  if (!name) return;
-
-  state.dateSpots.unshift({
-    id: 'spot-' + Date.now(),
-    name,
-    area,
-    vibe,
-    stealthRisk: 0.52
-  });
-  persistState();
-  document.getElementById('custom-spot-modal').classList.add('hidden');
-  renderDateApp(document.getElementById('screen-viewport'));
-}
-
-function startSecretDate(idx) {
-  activeDateSpot = state.dateSpots[idx];
-  activeDateChat = [
-    {
-      sender: 'kth',
-      text: `我先到了「${activeDateSpot.name}」，车停在最里面树影下，帽子和口罩都戴好了，过来吧，年年呐。`
-    }
-  ];
-  recordContext(`和kth偷偷前往「${activeDateSpot.name}」约会`);
-  renderDateApp(document.getElementById('screen-viewport'));
-}
-
-function renderActiveDateScene(container) {
-  container.innerHTML = `
-    <div class="flex-1 min-h-0 bg-gradient-to-b from-[#23142b] via-[#120f1a] to-black text-white flex flex-col overflow-hidden">
-      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between shrink-0">
+      <!-- 底部固定结算条 -->
+      <div class="shrink-0 bg-white border-t border-gray-200 px-4 py-2.5 flex items-center justify-between shadow-lg">
         <div>
-          <span class="text-[10px] text-pink-300 font-bold">秘密约会进行中</span>
-          <h3 class="text-sm font-bold">${activeDateSpot.name}</h3>
+          <p class="text-[10px] text-gray-400">已选 ${state.cartItems.length} 件好物</p>
+          <p class="text-sm font-extrabold text-gray-900">合计 ¥${cartTotal}.00</p>
         </div>
-        <button onclick="finishSecretDate(false)" class="bg-white/15 hover:bg-white/25 text-xs font-bold px-3 py-1.5 rounded-full">结束回家</button>
+        <button onclick="openCartCheckoutModal()" class="bg-gradient-to-r from-[#FF2D55] to-[#FF5E3A] text-white text-xs font-extrabold px-5 py-2.5 rounded-full shadow-lg active:scale-95 transition">
+          立刻刷副卡结算 ›
+        </button>
       </div>
 
-      <div class="p-3.5 bg-white/5 border-b border-white/10 text-xs text-pink-100/90 leading-relaxed shrink-0">
-        📍 ${activeDateSpot.area} · ${activeDateSpot.vibe}
-      </div>
+      <!-- 购物袋结算弹窗 -->
+      <div id="shop-cart-modal" class="hidden absolute inset-0 z-40 bg-black/60 flex flex-col justify-end">
+        <div class="bg-[#F2F2F7] text-gray-900 rounded-t-[28px] p-4 max-h-[78%] flex flex-col space-y-3">
+          <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto shrink-0"></div>
+          <div class="flex items-center justify-between shrink-0">
+            <h3 class="font-bold text-base">购物袋清单 (${state.cartItems.length}件)</h3>
+            <button onclick="clearShopCart()" class="text-xs text-red-500 font-semibold">清空</button>
+          </div>
 
-      <div id="date-chat-scroll" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-4 space-y-3">
-        ${activeDateChat.map(m => m.sender === 'me'
-          ? `<div class="flex justify-end"><div class="bg-pink-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs max-w-[80%]">${m.text}</div></div>`
-          : `<div class="flex items-start gap-2"><img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover shrink-0" onerror="handleMediaFallback(this)" /><div class="bg-white/15 text-white rounded-2xl rounded-tl-sm px-3.5 py-2 text-xs max-w-[80%]">${m.text}</div></div>`
-        ).join('')}
-      </div>
+          <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-white rounded-2xl divide-y divide-gray-100 p-2">
+            ${state.cartItems.length === 0
+              ? `<div class="py-10 text-center text-xs text-gray-400">购物袋还是空的，快去挑几件喜欢的吧！</div>`
+              : state.cartItems.map((it, idx) => `
+                <div class="py-2 px-2 flex items-center justify-between text-xs">
+                  <span class="truncate pr-2">${it.emoji} ${it.name}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-bold">¥${it.price}</span>
+                    <button onclick="removeCartItem(${idx})" class="text-gray-400 hover:text-red-500">✕</button>
+                  </div>
+                </div>
+              `).join('')
+            }
+          </div>
 
-      <div class="px-3 py-1.5 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-        <button onclick="snapDateHandPhoto()" class="shrink-0 bg-amber-500/20 text-amber-200 border border-amber-400/30 text-[11px] px-2.5 py-1 rounded-full">📸 偷拍旁边他的手存相册</button>
-        <button onclick="finishSecretDate(true)" class="shrink-0 bg-rose-500/20 text-rose-200 border border-rose-400/30 text-[11px] px-2.5 py-1 rounded-full">👀 模拟路人偶然抓拍并散场</button>
-      </div>
+          <div class="bg-white rounded-2xl px-4 py-3 flex items-center justify-between shrink-0">
+            <span class="text-xs font-bold">刷卡支付 (VISA Infinite •••• 1230)</span>
+            <span class="text-sm font-extrabold text-[#FF2D55]">¥${cartTotal}.00</span>
+          </div>
 
-      <div class="p-3 border-t border-white/10 flex gap-2 shrink-0">
-        <input id="date-msg-input" type="text" placeholder="在约会现场低声对他说..." class="flex-1 min-w-0 bg-white/10 text-white placeholder-gray-400 text-xs rounded-full px-4 py-2 outline-none" onkeydown="if(event.key==='Enter') sendDateLine()" />
-        <button onclick="sendDateLine()" class="bg-pink-500 text-white text-xs font-bold px-3.5 py-2 rounded-full shrink-0">说话</button>
+          <div class="grid grid-cols-2 gap-2.5 shrink-0">
+            <button onclick="document.getElementById('shop-cart-modal').classList.add('hidden')" class="py-3 rounded-2xl bg-gray-200 text-gray-700 text-xs font-bold">继续逛</button>
+            <button onclick="checkoutShopCart()" class="py-3 rounded-2xl bg-[#007AFF] text-white text-xs font-bold shadow">确认爽快下单</button>
+          </div>
+        </div>
       </div>
     </div>
   `;
 }
 
-async function sendDateLine() {
-  const inp = document.getElementById('date-msg-input');
-  const txt = inp.value.trim();
-  if (!txt) return;
-  inp.value = '';
-
-  activeDateChat.push({ sender: 'me', text: txt });
-  renderActiveDateScene(document.getElementById('screen-viewport'));
-
-  const reply = await requestDeepSeekReply(`在「${activeDateSpot.name}」约会时，年年低声说：「${txt}」`, 'date_chat', 'kkt');
-  activeDateChat.push({ sender: 'kth', text: reply.replace(/\|\|/g, ' ') });
-  renderActiveDateScene(document.getElementById('screen-viewport'));
+function switchShopCategory(idx) {
+  activeShopCatIndex = idx;
+  renderShoppingApp(document.getElementById('screen-viewport'));
 }
 
-function snapDateHandPhoto() {
-  const desc = `在${activeDateSpot.name}约会时，桌角旁边伸过来金泰亨骨节分明的手`;
-  const url = generateCustomDescPhotoDataUrl(desc);
-  state.album.unshift({
-    id: 'date-hand-' + Date.now(),
-    title: desc,
-    url
-  });
+function addSingleShopItem(itemIdx) {
+  const cat = SHOPPING_CATALOG[activeShopCatIndex] || SHOPPING_CATALOG[0];
+  const item = cat.items[itemIdx];
+  if (!item) return;
+  state.cartItems.push(Object.assign({}, item, { catName: cat.name }));
   persistState();
-  activeDateChat.push({
-    sender: 'kth',
-    text: '你刚刚是不是偷偷把我的手拍进去了？嘴角笑这么开心，存相册里自己看就好了，可别直接发公开号啊。'
-  });
-  renderActiveDateScene(document.getElementById('screen-viewport'));
+  renderShoppingApp(document.getElementById('screen-viewport'));
 }
 
-function finishSecretDate(forceSpotted = false) {
-  const spot = activeDateSpot;
-  activeDateSpot = null;
-  const wasSpotted = forceSpotted || Math.random() < (spot.stealthRisk || 0.45);
-
-  state.dateLogs.unshift({
-    spotName: spot.name,
-    time: `今天 ${formatNowHM()}`,
-    summary: wasSpotted
-      ? `在「${spot.name}」散步时被路人远距离拍到模糊背影，稍后在推特引发热议，但已迅速公关化解。`
-      : `在「${spot.name}」度过了安静甜蜜的时光，安全各自离开未被任何人发现。`,
-    spotted: wasSpotted
+function buyAllInCurrentCategory() {
+  const cat = SHOPPING_CATALOG[activeShopCatIndex] || SHOPPING_CATALOG[0];
+  cat.items.forEach(item => {
+    state.cartItems.push(Object.assign({}, item, { catName: cat.name }));
   });
   persistState();
-
-  if (wasSpotted) {
-    state.pendingLeakEvent = { spotName: spot.name, time: formatNowHM() };
-    persistState();
-    showGlobalBanner({
-      app: '约会返程',
-      icon: '🌙',
-      sender: '已安全送你到家附近',
-      text: '刚才路口好像有路人举手机拍了一下……先别担心，有我在',
-      target: 'twitter'
-    });
-    // 稍后某个时刻在推特一次性刷出爆料图 + 20条评论，并由金泰亨温柔安抚
-    setTimeout(() => {
-      triggerPaparazziLeakInTwitter(spot.name);
-    }, 3200);
-  } else {
-    pushKthSecretMessage(`刚把你送回去我就上车了，今天在「${spot.name}」特别开心，谁也没发现我们`, 'chat');
-  }
-
-  renderDateApp(document.getElementById('screen-viewport'));
+  renderShoppingApp(document.getElementById('screen-viewport'));
 }
 
-/**
- * 单次 API 调用一次性生成：爆料推文 + 爆料抓拍图 + 20条评论 + 自动公关解决 + 金泰亨不怪你温柔安抚
- */
-async function triggerPaparazziLeakInTwitter(spotName) {
-  state.pendingLeakEvent = null;
-  const snapshotUrl = generatePaparazziSnapshotDataUrl(spotName, formatNowHM());
+function openCartCheckoutModal() {
+  document.getElementById('shop-cart-modal').classList.remove('hidden');
+}
 
-  let leakPostText = `【深夜路人投稿】刚才在${spotName}附近偶遇一对背影超绝的情侣！男生戴着鸭舌帽、宽肩风衣气质太像某位顶流爱豆了，身边女生也很纤细，有人认出来是谁吗？？`;
-  let twentyComments = [];
+function removeCartItem(idx) {
+  state.cartItems.splice(idx, 1);
+  persistState();
+  renderShoppingApp(document.getElementById('screen-viewport'));
+}
 
-  const { endpoint, apiKey, model } = state.apiConfig;
-  if (apiKey && apiKey.trim()) {
-    try {
-      const res = await fetch(endpoint || 'https://api.deepseek.com/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey.trim()}`
-        },
-        body: JSON.stringify({
-          model: model || 'deepseek-chat',
-          messages: [
-            {
-              role: 'system',
-              content: '你是社交媒体娱乐热点模拟器。请针对给定的约会偶遇地点，一次性输出JSON对象（不要markdown代码块），格式严格为：{"post":"一条路人爆料偶遇疑似某男爱豆与女生同行的推文（不直接点破真名但暗示背影很像）","comments":["评论1","评论2",...共恰好20条不同网友的简短评论，包含震惊猜测、看背影分析、以及帮忙辟谣说只是普通素人情侣的评论]}'
-            },
-            {
-              role: 'user',
-              content: `地点：${spotName}。请一次性生成爆料推文和20条评论。`
-            }
-          ],
-          temperature: 0.85,
-          max_tokens: 900
-        })
-      });
-      const data = await res.json();
-      const raw = data?.choices?.[0]?.message?.content || '';
-      const jsonMatch = raw.match(/\{[\s\S]*\}/);
-      if (jsonMatch) {
-        const parsed = JSON.parse(jsonMatch[0]);
-        if (parsed.post) leakPostText = parsed.post;
-        if (Array.isArray(parsed.comments)) {
-          twentyComments = parsed.comments.map(s => String(s).trim()).filter(Boolean).slice(0, 20);
-        }
-      }
-    } catch (e) {
-      console.warn('爆料单次API调用降级为本地20条:', e);
-    }
-  }
+function clearShopCart() {
+  state.cartItems = [];
+  persistState();
+  renderShoppingApp(document.getElementById('screen-viewport'));
+}
 
-  const fallbackTwenty = [
-    '卧槽？！这宽肩和戴鸭舌帽的侧影怎么越看越眼熟……',
-    '别瞎猜了吧，半夜糊成这样哪能看清是谁啊',
-    '有一说一这男生身高比例真的绝，旁边女生也很配的感觉',
-    '是不是我想的那位？？但我哥今天不是在准备巡演吗',
-    '放大看了三遍，帽檐压这么低根本认不出脸，散了吧',
-    '路人视角好有氛围感，好像韩剧深夜偷拍画面',
-    '如果是真的我也祝福，不是的话别随便给素人扣帽子啦',
-    '等等，这走路姿势莫名有点像V？？不可能吧！',
-    '楼上别乱带大名，首尔街上穿风衣戴鸭舌帽的男生多了去了',
-    '刚去刷了一下词条，好像团队已经出来说是普通友人聚会了',
-    '不管是不是爱豆，这两个人并肩走在一起的背影好甜啊',
-    '糊成马赛克了还能看出来是谁？列文虎克都没这么厉害',
-    '刚才热搜好像闪了一下怎么突然撤下去了？',
-    '旁边女生身材好好，只露出半个背影都觉得很有气质',
-    '散了散了，明显是普通情侣深夜散步被路人误拍了',
-    '虽然但是，这肩膀线条真的好像我担啊……算了不猜了',
-    '公关速度好快，刚点进来就看到澄清公告了',
-    '半夜不睡觉在这吃瓜的我哈哈哈哈',
-    '希望如果是普通人就别打扰人家生活啦，删帖吧',
-    '虚惊一场，大家早点睡吧，明早还要抢票呢'
-  ];
+function checkoutShopCart() {
+  if (state.cartItems.length === 0) return;
+  const total = state.cartItems.reduce((s, x) => s + Number(x.price || 0), 0);
+  const sampleNames = state.cartItems.slice(0, 3).map(x => x.name).join('、');
+  const summaryLabel = state.cartItems.length > 3
+    ? `${sampleNames} 等共 ${state.cartItems.length} 件好物`
+    : sampleNames;
 
-  while (twentyComments.length < 20) {
-    twentyComments.push(fallbackTwenty[twentyComments.length % fallbackTwenty.length]);
-  }
-
-  const formatted20 = twentyComments.map((txt, idx) => {
-    const acc = COMMENT_ACCOUNTS_10[idx % COMMENT_ACCOUNTS_10.length];
-    return {
-      user: `${acc.name}${idx >= 10 ? '·夜猫' : ''}`,
-      handle: `@user_${1020 + idx}`,
-      bg: acc.bg,
-      ch: acc.ch,
-      time: '刚刚',
-      text: txt
-    };
+  state.orders.unshift({
+    id: 'SHP-' + Date.now().toString().slice(-6),
+    item: summaryLabel,
+    price: total,
+    card: 'VISA Infinite •••• 1230',
+    date: `2026.12.16 ${formatNowHM()}`
   });
-
-  const leakTweet = {
-    id: 'leak-' + Date.now(),
-    isLeak: true,
-    resolvedBanner: '✅ 公关团队已火速澄清为普通友人同行，相关词条已撤下并妥善解决',
-    user: '首尔深夜爆料bot',
-    handle: '@seoul_dispatch_tip',
-    time: '刚刚',
-    text: leakPostText,
-    imgUrl: snapshotUrl,
-    imgDesc: `${spotName}路人深夜抓拍模糊背影`,
-    commentsCount: 20,
-    retweets: 318,
-    likes: '2840',
-    views: '9.4万',
-    comments: formatted20
-  };
-
-  state.tweets.unshift(leakTweet);
-  recordContext(`在「${spotName}」约会被路人抓拍发上推特，引发20条评论讨论，但团队已迅速公关化解`);
+  state.cartItems = [];
+  recordContext(`刚在购物App爽快下单买了「${summaryLabel}」，合计 ¥${total}`);
   persistState();
 
-  showGlobalBanner({
-    app: 'TWITTER · 热点爆料',
-    icon: '📸',
-    sender: '首尔深夜爆料bot',
-    text: leakPostText,
-    target: 'twitter'
-  });
+  document.getElementById('shop-cart-modal').classList.add('hidden');
+  renderShoppingApp(document.getElementById('screen-viewport'));
 
-  if (!state.isLocked && state.currentApp === 'twitter') {
-    twTab = 'forYou';
-    renderTwitterApp(document.getElementById('screen-viewport'));
-  }
-
-  // 金泰亨第一时间知道，发 KKT 温柔安抚、完全不怪你
   setTimeout(() => {
-    pushKthSecretMessage(`我们在${spotName}约会被人拍到发推特上了，对不起是不是给你添麻烦了……`, 'paparazzi_comfort');
-  }, 2400);
+    pushKthSecretMessage(`我刚在购物App买了好开心，挑了「${summaryLabel}」一共¥${total}`, 'black_card');
+  }, 1500);
 }
 
 /**
@@ -2139,7 +2040,7 @@ function sendLiveComment() {
 
 /**
  * ----------------------------------------------------------------------------
- * App 2: KKT 秘密聊天室（支持带一行画面描述发图 + 吃醋哄一哄）
+ * App 2: KKT 秘密聊天室
  * ----------------------------------------------------------------------------
  */
 let kktPendingPhotoUrl = '';
@@ -2184,7 +2085,6 @@ function renderKktApp(container) {
         <button onclick="sendUserKkt()" class="bg-[#FEE500] text-[#3C1E1E] font-bold text-xs px-3.5 py-2 rounded-full active:scale-95 transition shrink-0">发送</button>
       </div>
 
-      <!-- KKT 发图 + 一行画面描述弹窗 -->
       <div id="kkt-photo-modal" class="hidden absolute inset-0 z-40 bg-black/60 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full p-4 space-y-3 shadow-2xl">
           <div class="flex items-center justify-between">
@@ -2324,7 +2224,7 @@ async function sendUserKkt(imgUrl = null, imgDesc = '') {
 
 /**
  * ----------------------------------------------------------------------------
- * 通用本地选图 / 胶片描述图 helper（用于 KKT / 推特 / IG）
+ * 通用本地选图 / 胶片描述图 helper
  * ----------------------------------------------------------------------------
  */
 function pickLocalPhotoForSlot(input, slot) {
@@ -2376,7 +2276,360 @@ function useDescCardForSlot(slot) {
 
 /**
  * ----------------------------------------------------------------------------
- * App 3: 推特 / X（支持发图 + 一行画面描述 + 提到金泰亨的手被评论区起哄但不知是谁 + 20条爆料帖）
+ * 全新 App：「约会（Secret Date）」
+ * ----------------------------------------------------------------------------
+ */
+let activeDateSpot = null;
+let activeDateChat = [];
+
+function renderDateApp(container) {
+  if (activeDateSpot) {
+    renderActiveDateScene(container);
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="relative flex-1 min-h-0 bg-[#100d18] text-white flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between shrink-0 bg-gradient-to-r from-[#23152c] to-[#13111c]">
+        <div>
+          <h2 class="font-bold text-base flex items-center gap-1.5">🥂 秘密约会 · Secret Date</h2>
+          <p class="text-[10px] text-pink-200/80">选择或自定义约会地 · 出门有概率被路人拍到并公关化解</p>
+        </div>
+        <button onclick="openCustomDateSpotModal()" class="bg-pink-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow active:scale-95 transition">
+          + 自定义地点
+        </button>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-4 space-y-3.5">
+        ${state.pendingLeakEvent ? `
+          <div onclick="openApp('twitter')" class="bg-amber-500/20 border border-amber-400/50 rounded-2xl p-3 flex items-center justify-between cursor-pointer">
+            <div>
+              <p class="text-xs font-bold text-amber-300">⚠️ 刚刚约会路人抓拍已在推特刷出！</p>
+              <p class="text-[10px] text-amber-100/80 mt-0.5">点击去推特看爆料图与20条评论（公关已妥善处理）</p>
+            </div>
+            <span class="text-xs font-bold text-amber-300">查看 ›</span>
+          </div>
+        ` : ''}
+
+        <p class="text-[11px] font-bold text-gray-400">选择今晚和 kth 偷偷见面的地点</p>
+        <div class="space-y-2.5">
+          ${state.dateSpots.map((sp, idx) => `
+            <div class="bg-[#1b1726] rounded-2xl p-3.5 border border-white/10 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-white">${sp.name}</h4>
+                  <p class="text-[10px] text-pink-300 mt-0.5">${sp.area}</p>
+                </div>
+                <button onclick="startSecretDate(${idx})" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow active:scale-95 transition shrink-0">
+                  出发约会
+                </button>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">${sp.vibe}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <p class="text-[11px] font-bold text-gray-400 pt-2">近期秘密约会记录</p>
+        <div class="space-y-2 pb-4">
+          ${state.dateLogs.map(log => `
+            <div class="bg-white/5 rounded-2xl p-3 border border-white/10 text-xs">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-pink-200">${log.spotName}</span>
+                <span class="text-[10px] ${log.spotted ? 'text-amber-300' : 'text-emerald-400'}">${log.spotted ? '曾被路人拍到·已公关化解' : '完美隐蔽'} · ${log.time}</span>
+              </div>
+              <p class="text-[11px] text-gray-300 mt-1">${log.summary}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div id="custom-spot-modal" class="hidden absolute inset-0 z-40 bg-black/75 flex items-center justify-center p-4">
+        <div class="bg-[#1e1b29] border border-white/15 rounded-3xl w-full p-4 space-y-3">
+          <h3 class="text-sm font-bold text-center">✨ 自定义秘密约会地点</h3>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">地点名称</label>
+            <input id="new-spot-name" type="text" placeholder="例如：济州岛海边深夜民宿 / 东京涩谷拉面店" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">所在城市 / 区域</label>
+            <input id="new-spot-area" type="text" placeholder="例如：济州岛 · 涯月邑海岸" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">约会氛围与画面细节</label>
+            <textarea id="new-spot-vibe" rows="2" placeholder="描述你们在这里做什么、周围光线和细节..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none resize-none"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="document.getElementById('custom-spot-modal').classList.add('hidden')" class="py-2 rounded-xl bg-white/10 text-xs">取消</button>
+            <button onclick="saveCustomDateSpot()" class="py-2 rounded-xl bg-pink-500 text-white text-xs font-bold">保存地点</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openCustomDateSpotModal() {
+  document.getElementById('custom-spot-modal').classList.remove('hidden');
+}
+
+function saveCustomDateSpot() {
+  const name = document.getElementById('new-spot-name').value.trim();
+  const area = document.getElementById('new-spot-area').value.trim() || '秘密目的地';
+  const vibe = document.getElementById('new-spot-vibe').value.trim() || '避开所有镜头的二人世界，安静聊着天。';
+  if (!name) return;
+
+  state.dateSpots.unshift({
+    id: 'spot-' + Date.now(),
+    name,
+    area,
+    vibe,
+    stealthRisk: 0.52
+  });
+  persistState();
+  document.getElementById('custom-spot-modal').classList.add('hidden');
+  renderDateApp(document.getElementById('screen-viewport'));
+}
+
+function startSecretDate(idx) {
+  activeDateSpot = state.dateSpots[idx];
+  activeDateChat = [
+    {
+      sender: 'kth',
+      text: `我先到了「${activeDateSpot.name}」，车停在最里面树影下，帽子和口罩都戴好了，过来吧，年年呐。`
+    }
+  ];
+  recordContext(`和kth偷偷前往「${activeDateSpot.name}」约会`);
+  renderDateApp(document.getElementById('screen-viewport'));
+}
+
+function renderActiveDateScene(container) {
+  container.innerHTML = `
+    <div class="flex-1 min-h-0 bg-gradient-to-b from-[#23142b] via-[#120f1a] to-black text-white flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] text-pink-300 font-bold">秘密约会进行中</span>
+          <h3 class="text-sm font-bold">${activeDateSpot.name}</h3>
+        </div>
+        <button onclick="finishSecretDate(false)" class="bg-white/15 hover:bg-white/25 text-xs font-bold px-3 py-1.5 rounded-full">结束回家</button>
+      </div>
+
+      <div class="p-3.5 bg-white/5 border-b border-white/10 text-xs text-pink-100/90 leading-relaxed shrink-0">
+        📍 ${activeDateSpot.area} · ${activeDateSpot.vibe}
+      </div>
+
+      <div id="date-chat-scroll" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-4 space-y-3">
+        ${activeDateChat.map(m => m.sender === 'me'
+          ? `<div class="flex justify-end"><div class="bg-pink-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs max-w-[80%]">${m.text}</div></div>`
+          : `<div class="flex items-start gap-2"><img src="${state.images.kthAvatar}" class="w-8 h-8 rounded-full object-cover shrink-0" onerror="handleMediaFallback(this)" /><div class="bg-white/15 text-white rounded-2xl rounded-tl-sm px-3.5 py-2 text-xs max-w-[80%]">${m.text}</div></div>`
+        ).join('')}
+      </div>
+
+      <div class="px-3 py-1.5 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button onclick="snapDateHandPhoto()" class="shrink-0 bg-amber-500/20 text-amber-200 border border-amber-400/30 text-[11px] px-2.5 py-1 rounded-full">📸 偷拍旁边他的手存相册</button>
+        <button onclick="finishSecretDate(true)" class="shrink-0 bg-rose-500/20 text-rose-200 border border-rose-400/30 text-[11px] px-2.5 py-1 rounded-full">👀 模拟路人偶然抓拍并散场</button>
+      </div>
+
+      <div class="p-3 border-t border-white/10 flex gap-2 shrink-0">
+        <input id="date-msg-input" type="text" placeholder="在约会现场低声对他说..." class="flex-1 min-w-0 bg-white/10 text-white placeholder-gray-400 text-xs rounded-full px-4 py-2 outline-none" onkeydown="if(event.key==='Enter') sendDateLine()" />
+        <button onclick="sendDateLine()" class="bg-pink-500 text-white text-xs font-bold px-3.5 py-2 rounded-full shrink-0">说话</button>
+      </div>
+    </div>
+  `;
+}
+
+async function sendDateLine() {
+  const inp = document.getElementById('date-msg-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+
+  activeDateChat.push({ sender: 'me', text: txt });
+  renderActiveDateScene(document.getElementById('screen-viewport'));
+
+  const reply = await requestDeepSeekReply(`在「${activeDateSpot.name}」约会时，年年低声说：「${txt}」`, 'date_chat', 'kkt');
+  activeDateChat.push({ sender: 'kth', text: reply.replace(/\|\|/g, ' ') });
+  renderActiveDateScene(document.getElementById('screen-viewport'));
+}
+
+function snapDateHandPhoto() {
+  const desc = `在${activeDateSpot.name}约会时，桌角旁边伸过来金泰亨骨节分明的手`;
+  const url = generateCustomDescPhotoDataUrl(desc);
+  state.album.unshift({
+    id: 'date-hand-' + Date.now(),
+    title: desc,
+    url
+  });
+  persistState();
+  activeDateChat.push({
+    sender: 'kth',
+    text: '你刚刚是不是偷偷把我的手拍进去了？嘴角笑这么开心，存相册里自己看就好了，可别直接发公开号啊。'
+  });
+  renderActiveDateScene(document.getElementById('screen-viewport'));
+}
+
+function finishSecretDate(forceSpotted = false) {
+  const spot = activeDateSpot;
+  activeDateSpot = null;
+  const wasSpotted = forceSpotted || Math.random() < (spot.stealthRisk || 0.45);
+
+  state.dateLogs.unshift({
+    spotName: spot.name,
+    time: `今天 ${formatNowHM()}`,
+    summary: wasSpotted
+      ? `在「${spot.name}」散步时被路人远距离拍到模糊背影，稍后在推特引发热议，但已迅速公关化解。`
+      : `在「${spot.name}」度过了安静甜蜜的时光，安全各自离开未被任何人发现。`,
+    spotted: wasSpotted
+  });
+  persistState();
+
+  if (wasSpotted) {
+    state.pendingLeakEvent = { spotName: spot.name, time: formatNowHM() };
+    persistState();
+    showGlobalBanner({
+      app: '约会返程',
+      icon: '🌙',
+      sender: '已安全送你到家附近',
+      text: '刚才路口好像有路人举手机拍了一下……先别担心，有我在',
+      target: 'twitter'
+    });
+    setTimeout(() => {
+      triggerPaparazziLeakInTwitter(spot.name);
+    }, 3200);
+  } else {
+    pushKthSecretMessage(`刚把你送回去我就上车了，今天在「${spot.name}」特别开心，谁也没发现我们`, 'chat');
+  }
+
+  renderDateApp(document.getElementById('screen-viewport'));
+}
+
+async function triggerPaparazziLeakInTwitter(spotName) {
+  state.pendingLeakEvent = null;
+  const snapshotUrl = generatePaparazziSnapshotDataUrl(spotName, formatNowHM());
+
+  let leakPostText = `【深夜路人投稿】刚才在${spotName}附近偶遇一对背影超绝的情侣！男生戴着鸭舌帽、宽肩风衣气质太像某位顶流爱豆了，身边女生也很纤细，有人认出来是谁吗？？`;
+  let twentyComments = [];
+
+  const { endpoint, apiKey, model } = state.apiConfig;
+  if (apiKey && apiKey.trim()) {
+    try {
+      const res = await fetch(endpoint || 'https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey.trim()}`
+        },
+        body: JSON.stringify({
+          model: model || 'deepseek-chat',
+          messages: [
+            {
+              role: 'system',
+              content: '你是社交媒体娱乐热点模拟器。请针对给定的约会偶遇地点，一次性输出JSON对象（不要markdown代码块），格式严格为：{"post":"一条路人爆料偶遇疑似某男爱豆与女生同行的推文（不直接点破真名但暗示背影很像）","comments":["评论1","评论2",...共恰好20条不同网友的简短评论，包含震惊猜测、看背影分析、以及帮忙辟谣说只是普通素人情侣的评论]}'
+            },
+            {
+              role: 'user',
+              content: `地点：${spotName}。请一次性生成爆料推文和20条评论。`
+            }
+          ],
+          temperature: 0.85,
+          max_tokens: 900
+        })
+      });
+      const data = await res.json();
+      const raw = data?.choices?.[0]?.message?.content || '';
+      const jsonMatch = raw.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0]);
+        if (parsed.post) leakPostText = parsed.post;
+        if (Array.isArray(parsed.comments)) {
+          twentyComments = parsed.comments.map(s => String(s).trim()).filter(Boolean).slice(0, 20);
+        }
+      }
+    } catch (e) {
+      console.warn('爆料单次API调用降级为本地20条:', e);
+    }
+  }
+
+  const fallbackTwenty = [
+    '卧槽？！这宽肩和戴鸭舌帽的侧影怎么越看越眼熟……',
+    '别瞎猜了吧，半夜糊成这样哪能看清是谁啊',
+    '有一说一这男生身高比例真的绝，旁边女生也很配的感觉',
+    '是不是我想的那位？？但我哥今天不是在准备巡演吗',
+    '放大看了三遍，帽檐压这么低根本认不出脸，散了吧',
+    '路人视角好有氛围感，好像韩剧深夜偷拍画面',
+    '如果是真的我也祝福，不是的话别随便给素人扣帽子啦',
+    '等等，这走路姿势莫名有点像V？？不可能吧！',
+    '楼上别乱带大名，首尔街上穿风衣戴鸭舌帽的男生多了去了',
+    '刚去刷了一下词条，好像团队已经出来说是普通友人聚会了',
+    '不管是不是爱豆，这两个人并肩走在一起的背影好甜啊',
+    '糊成马赛克了还能看出来是谁？列文虎克都没这么厉害',
+    '刚才热搜好像闪了一下怎么突然撤下去了？',
+    '旁边女生身材好好，只露出半个背影都觉得很有气质',
+    '散了散了，明显是普通情侣深夜散步被路人误拍了',
+    '虽然但是，这肩膀线条真的好像我担啊……算了不猜了',
+    '公关速度好快，刚点进来就看到澄清公告了',
+    '半夜不睡觉在这吃瓜的我哈哈哈哈',
+    '希望如果是普通人就别打扰人家生活啦，删帖吧',
+    '虚惊一场，大家早点睡吧，明早还要抢票呢'
+  ];
+
+  while (twentyComments.length < 20) {
+    twentyComments.push(fallbackTwenty[twentyComments.length % fallbackTwenty.length]);
+  }
+
+  const formatted20 = twentyComments.map((txt, idx) => {
+    const acc = COMMENT_ACCOUNTS_10[idx % COMMENT_ACCOUNTS_10.length];
+    return {
+      user: `${acc.name}${idx >= 10 ? '·夜猫' : ''}`,
+      handle: `@user_${1020 + idx}`,
+      bg: acc.bg,
+      ch: acc.ch,
+      time: '刚刚',
+      text: txt
+    };
+  });
+
+  const leakTweet = {
+    id: 'leak-' + Date.now(),
+    isLeak: true,
+    resolvedBanner: '✅ 公关团队已火速澄清为普通友人同行，相关词条已撤下并妥善解决',
+    user: '首尔深夜爆料bot',
+    handle: '@seoul_dispatch_tip',
+    time: '刚刚',
+    text: leakPostText,
+    imgUrl: snapshotUrl,
+    imgDesc: `${spotName}路人深夜抓拍模糊背影`,
+    commentsCount: 20,
+    retweets: 318,
+    likes: '2840',
+    views: '9.4万',
+    comments: formatted20
+  };
+
+  state.tweets.unshift(leakTweet);
+  recordContext(`在「${spotName}」约会被路人抓拍发上推特，引发20条评论讨论，但团队已迅速公关化解`);
+  persistState();
+
+  showGlobalBanner({
+    app: 'TWITTER · 热点爆料',
+    icon: '📸',
+    sender: '首尔深夜爆料bot',
+    text: leakPostText,
+    target: 'twitter'
+  });
+
+  if (!state.isLocked && state.currentApp === 'twitter') {
+    twTab = 'forYou';
+    renderTwitterApp(document.getElementById('screen-viewport'));
+  }
+
+  setTimeout(() => {
+    pushKthSecretMessage(`我们在${spotName}约会被人拍到发推特上了，对不起是不是给你添麻烦了……`, 'paparazzi_comfort');
+  }, 2400);
+}
+
+/**
+ * ----------------------------------------------------------------------------
+ * App 3: 推特 / X
  * ----------------------------------------------------------------------------
  */
 let twTab = 'forYou';
@@ -2432,7 +2685,6 @@ function renderTwitterApp(container) {
 
       <button onclick="openTweetCompose()" class="absolute right-5 bottom-5 w-[52px] h-[52px] rounded-full bg-[#1D9BF0] text-white text-2xl font-light shadow-xl flex items-center justify-center active:scale-90 transition">+</button>
 
-      <!-- 发推文 + 加图片 + 一行画面描述弹窗 -->
       <div id="tw-compose-modal" class="hidden absolute inset-0 z-40 bg-black/55 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full p-4 space-y-3 shadow-2xl">
           <div class="flex items-center justify-between">
@@ -2592,7 +2844,6 @@ async function submitNewTweet() {
     }
   ];
 
-  // 如果画面或文案里提到了“旁边有金泰亨的手/男生的手”，网友评论区立刻起哄但猜不出是谁
   if (hasHandClue) {
     initialComments.push(
       {
@@ -2881,7 +3132,7 @@ function postUserCommentAndBatch() {
 
 /**
  * ----------------------------------------------------------------------------
- * App 4: Instagram（支持发帖 + 加图片 + 一行画面描述 + 小号私信 DM）
+ * App 4: Instagram
  * ----------------------------------------------------------------------------
  */
 let igSubMode = 'feed';
@@ -2913,7 +3164,6 @@ function renderInstaApp(container) {
 
       ${igSubMode === 'feed' ? renderIgFeedHtml() : renderIgDmHtml(isJealous)}
 
-      <!-- IG 发帖 + 选图 + 一行画面描述弹窗 -->
       <div id="ig-compose-modal" class="hidden absolute inset-0 z-40 bg-black/80 flex items-center justify-center p-4">
         <div class="bg-[#1c1c1e] border border-white/15 rounded-3xl w-full p-4 space-y-3 text-white">
           <div class="flex items-center justify-between">
@@ -3409,7 +3659,7 @@ function hangupActiveCall() {
 
 /**
  * ----------------------------------------------------------------------------
- * 其余 App: 日历、航旅、备忘录、相册、浏览器、音乐、钱包
+ * 其余 App: 日历、航旅、备忘录、相册、音乐、钱包
  * ----------------------------------------------------------------------------
  */
 function renderCalendarApp(container) {
@@ -3623,14 +3873,14 @@ function renderPhotosApp(container) {
         <div class="grid grid-cols-3 gap-0.5">
           ${state.album.map((p, idx) => `
             <div onclick="sendAlbumPhotoToKth(${idx})" class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer group flex items-center justify-center">
-              <img src="${p.url}" class="w-full h-full object-cover" onerror="handleMediaFallback(this, '${p.title.slice(0, 6)}')" />
-              <div class="absolute inset-x-0 bottom-0 bg-black/55 text-white text-[9px] py-1 px-1.5 opacity-0 group-hover:opacity-100 transition truncate">
-                发给 kth ›
+              <img src="${p.url}" class="w-full h-full object-cover object-top group-hover:scale-105 transition" alt="${p.title}" onerror="handleMediaFallback(this, '${p.title}')" />
+              <div class="absolute inset-x-0 bottom-0 bg-black/55 text-white text-[9px] px-1.5 py-0.5 truncate opacity-0 group-hover:opacity-100 transition">
+                发给 kth
               </div>
             </div>
           `).join('')}
         </div>
-        <p class="text-center text-xs text-gray-400 py-5">${state.album.length} 张照片 · 点击任意照片附画面描述发给 kth</p>
+        <p class="text-center text-[11px] text-gray-400 py-3">点击任意照片发给 kth · 也可点右上角“导入”本机照片</p>
       </div>
     </div>
   `;
@@ -3641,8 +3891,12 @@ function importPhotoToAlbum(input) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
-    const desc = prompt('顺便写一行形容这张照片的画面内容（方便 kth 准确回复）：', file.name.replace(/\.[^.]+$/, '')) || file.name.replace(/\.[^.]+$/, '');
-    state.album.unshift({ id: 'u-' + Date.now(), title: desc, url: reader.result });
+    const desc = prompt('给这张导入的照片写一行画面描述（方便 kth 看懂并回应）：', file.name.replace(/\.[^.]+$/, ''));
+    state.album.unshift({
+      id: 'imp-' + Date.now(),
+      title: (desc && desc.trim()) || file.name,
+      url: reader.result
+    });
     persistState();
     renderPhotosApp(document.getElementById('screen-viewport'));
   };
@@ -3650,231 +3904,69 @@ function importPhotoToAlbum(input) {
 }
 
 function sendAlbumPhotoToKth(idx) {
-  const photo = state.album[idx];
+  const p = state.album[idx];
+  if (!p) return;
+  updateJealousState(p.title, '相册发图');
+  state.kktMessages.push({
+    sender: 'me',
+    text: `发给你看这张`,
+    img: p.url,
+    imgDesc: p.title,
+    time: formatNowHM()
+  });
+  recordContext(`从相册发了一张照片给kth，画面内容：${p.title}`);
+  persistState();
   openApp('kkt');
-  const inp = document.getElementById('kkt-msg-input');
-  if (inp) inp.value = `给你发一张照片`;
-  sendUserKkt(photo.url, photo.title);
-}
-
-function renderSafariApp(container) {
-  const favs = [
-    { name: 'Weverse', ch: 'W', bg: 'bg-[#141726]' },
-    { name: 'Instagram', ch: 'I', bg: 'bg-[#C13584]' },
-    { name: 'YouTube', ch: 'Y', bg: 'bg-[#FF0000]' },
-    { name: 'X', ch: 'X', bg: 'bg-black' }
-  ];
-  const searches = [
-    '防弹少年团 布宜诺斯艾利斯 返场歌单',
-    '首尔 下周 天气',
-    '回流票 一般什么时候放',
-    '首尔 安静的咖啡店 推荐'
-  ];
-
-  container.innerHTML = `
-    <div class="flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 flex flex-col justify-between overflow-hidden">
-      <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-3.5">
-        <div id="safari-card" class="hidden bg-white rounded-2xl p-3.5 shadow-sm border border-blue-100 text-xs space-y-1"></div>
-
-        <div>
-          <h3 class="font-bold text-sm mb-2.5">个人收藏</h3>
-          <div class="grid grid-cols-4 gap-3 text-center">
-            ${favs.map(f => `
-              <div onclick="triggerSafariLookup('${f.name}')" class="flex flex-col items-center gap-1 cursor-pointer active:scale-90 transition">
-                <div class="w-12 h-12 rounded-2xl ${f.bg} text-white font-bold text-lg flex items-center justify-center shadow-sm">${f.ch}</div>
-                <span class="text-[10px] text-gray-700">${f.name}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div>
-          <h3 class="font-bold text-sm mb-2">最近搜索</h3>
-          <div class="bg-white rounded-2xl divide-y divide-gray-100 shadow-sm">
-            ${searches.map(s => `
-              <div onclick="triggerSafariLookup('${s}')" class="px-3.5 py-2.5 flex items-center justify-between cursor-pointer active:bg-gray-50">
-                <div class="flex items-center gap-2.5">
-                  <span class="text-gray-400 text-xs">🕒</span>
-                  <span class="text-xs text-gray-800">${s}</span>
-                </div>
-                <span class="text-gray-300 text-xs">↖</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-
-      <div class="pt-2 shrink-0">
-        <input type="text" placeholder="搜索或输入网站名称" class="w-full bg-white rounded-2xl px-4 py-2.5 text-xs text-center shadow-md outline-none border border-gray-200" onkeydown="if(event.key==='Enter') triggerSafariLookup(this.value)" />
-      </div>
-    </div>
-  `;
-}
-
-function triggerSafariLookup(q) {
-  if (!q) return;
-  const card = document.getElementById('safari-card');
-  card.classList.remove('hidden');
-  card.innerHTML = `
-    <div class="flex justify-between items-center">
-      <span class="font-bold text-[#007AFF]">🔍 ${q}</span>
-      <button onclick="this.parentElement.parentElement.classList.add('hidden')" class="text-gray-400">✕</button>
-    </div>
-    <p class="text-gray-600 leading-relaxed">已为你检索「${q}」：所有行程与秘密见面计划均已就绪，他正期待在首尔见到年年。</p>
-  `;
-}
-
-let musicIndex = 0;
-let isVinylPlaying = false;
-let webAudioCtx = null;
-
-function renderMusicApp(container) {
-  const builtInTracks = [
-    { title: 'Life Goes On · kth', tag: '内置', freq: 261.63 },
-    { title: 'Magic Shop · kth', tag: '内置', freq: 293.66 },
-    { title: 'The Truth Untold · kth', tag: '内置', freq: 329.63 },
-    ...state.customSongs
-  ];
-  const cur = builtInTracks[musicIndex] || builtInTracks[0];
-
-  container.innerHTML = `
-    <div class="flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 flex flex-col justify-between overflow-y-auto no-scrollbar">
-      <div class="flex items-center justify-between">
-        <span class="text-[#007AFF] text-lg font-bold">‹</span>
-        <h2 class="font-bold text-base">音乐</h2>
-        <button onclick="addCustomSong()" class="text-xs font-bold text-[#007AFF]">导入</button>
-      </div>
-
-      <div class="rounded-[28px] p-5 text-white bg-gradient-to-b from-[#E85D75] to-[#9E2A47] shadow-xl text-center space-y-4 my-2">
-        <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
-          <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-white/60 shadow-md -ml-6 flex items-center justify-center bg-black/25">
-            <img src="${state.images.vinylCover}" class="w-full h-full object-cover" alt="Cover" onerror="handleMediaFallback(this, '♪')" />
-          </div>
-          <div class="w-28 h-28 rounded-full bg-[#18181b] border-4 border-black/40 shadow-2xl flex items-center justify-center -ml-8 ${isVinylPlaying ? 'vinyl-spinning' : ''}">
-            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-[#E85D75]">
-              <div class="w-3 h-3 rounded-full bg-white"></div>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-sm font-bold tracking-wide">${isVinylPlaying ? cur.title : '点一首歌开始播放'}</p>
-
-        <div class="flex items-center justify-center gap-7">
-          <button onclick="stepMusic(-1)" class="text-xl opacity-90">⏮</button>
-          <button onclick="toggleVinylPlay()" class="w-14 h-14 rounded-full bg-white text-[#B83254] text-xl font-bold flex items-center justify-center shadow-lg active:scale-90 transition">
-            ${isVinylPlaying ? '⏸' : '▶'}
-          </button>
-          <button onclick="stepMusic(1)" class="text-xl opacity-90">⏭</button>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl divide-y divide-gray-100 shadow-sm overflow-hidden">
-        ${builtInTracks.map((t, i) => `
-          <div onclick="selectMusicTrack(${i})" class="px-4 py-3 flex items-center justify-between cursor-pointer ${i === musicIndex && isVinylPlaying ? 'bg-pink-50/60' : ''}">
-            <div class="flex items-center gap-3">
-              <span class="text-xs text-gray-400 font-medium">${i + 1}</span>
-              <span class="text-xs font-bold text-gray-900">${t.title}</span>
-            </div>
-            <span class="text-[11px] text-gray-400">${t.tag}</span>
-          </div>
-        `).join('')}
-      </div>
-
-      <button onclick="syncListenWithKth()" class="mt-2 w-full py-2.5 rounded-2xl bg-black text-white text-xs font-bold shadow active:scale-95 transition">
-        🎧 共享耳机邀请 kth 一起听
-      </button>
-    </div>
-  `;
-}
-
-function selectMusicTrack(idx) {
-  musicIndex = idx;
-  isVinylPlaying = true;
-  playGentleChord(261.63 + idx * 35);
-  renderMusicApp(document.getElementById('screen-viewport'));
-}
-
-function toggleVinylPlay() {
-  isVinylPlaying = !isVinylPlaying;
-  if (isVinylPlaying) playGentleChord(261.63 + musicIndex * 35);
-  renderMusicApp(document.getElementById('screen-viewport'));
-}
-
-function stepMusic(dir) {
-  const total = 3 + state.customSongs.length;
-  musicIndex = (musicIndex + dir + total) % total;
-  isVinylPlaying = true;
-  playGentleChord(261.63 + musicIndex * 35);
-  renderMusicApp(document.getElementById('screen-viewport'));
-}
-
-function addCustomSong() {
-  const name = prompt('输入你想导入的歌曲名 (例如：Winter Bear · kth)：', 'Winter Bear · kth');
-  if (name) {
-    state.customSongs.push({ title: name, tag: '导入', freq: 349.23 });
+  setTimeout(async () => {
+    const reply = await requestDeepSeekReply(`从相册发了一张照片，画面描述：${p.title}`, 'photo_sent', 'kkt');
+    const segments = reply.split('||').map(s => s.trim()).filter(Boolean);
+    const nowStr = formatNowHM();
+    segments.forEach(seg => state.kktMessages.push({ sender: 'kth', text: seg, time: nowStr }));
     persistState();
-    renderMusicApp(document.getElementById('screen-viewport'));
-  }
-}
-
-function playGentleChord(freq) {
-  try {
-    if (!webAudioCtx) webAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (webAudioCtx.state === 'suspended') webAudioCtx.resume();
-    [1, 1.25, 1.5].forEach(r => {
-      const o = webAudioCtx.createOscillator();
-      const g = webAudioCtx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(freq * r, webAudioCtx.currentTime);
-      g.gain.setValueAtTime(0.025, webAudioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, webAudioCtx.currentTime + 2.2);
-      o.connect(g);
-      g.connect(webAudioCtx.destination);
-      o.start();
-      o.stop(webAudioCtx.currentTime + 2.2);
-    });
-  } catch (e) {}
-}
-
-function syncListenWithKth() {
-  const titles = ['Life Goes On · kth', 'Magic Shop · kth', 'The Truth Untold · kth', ...state.customSongs.map(s => s.title)];
-  const curTitle = titles[musicIndex] || 'Life Goes On · kth';
-  recordContext(`正在耳机里听《${curTitle}》并邀请了kth一起听`);
-  pushKthSecretMessage(`我正戴着耳机听《${curTitle}》呢`, 'music_sync');
+    if (state.currentApp === 'kkt') renderKktChatList();
+  }, 900);
 }
 
 function renderWalletApp(container) {
   container.innerHTML = `
     <div class="flex-1 min-h-0 bg-[#F2F2F7] text-gray-900 p-4 overflow-y-auto no-scrollbar space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-2xl font-bold">钱包</h2>
-        <button onclick="openApp('weverse'); setWvTab('shop')" class="text-xs bg-black text-white px-3 py-1 rounded-full font-semibold">去官咖刷卡 ›</button>
+        <h2 class="text-xl font-extrabold">钱包</h2>
+        <button onclick="openApp('shopping')" class="bg-[#FF2D55] text-white text-xs font-bold px-3 py-1 rounded-full shadow">去购物App扫货 ›</button>
       </div>
 
-      <div class="rounded-3xl p-5 text-white bg-gradient-to-br from-[#262629] via-[#121214] to-black shadow-xl border border-white/15 space-y-6">
-        <div class="flex justify-between items-center">
-          <span class="text-xs tracking-widest text-amber-400 font-bold">VISA INFINITE · 副卡</span>
-          <span class="text-xs text-gray-400">可用额度 无限</span>
-        </div>
-        <div class="text-lg font-mono tracking-widest">•••• •••• •••• 1230</div>
-        <div class="flex justify-between items-end text-xs">
-          <div>
-            <p class="text-[10px] text-gray-400">CARD HOLDER</p>
-            <p class="font-bold tracking-wider">KIM TAEHYUNG</p>
+      <div class="space-y-3">
+        <div onclick="openApp('shopping')" class="rounded-2xl bg-gradient-to-br from-[#232526] via-[#141517] to-[#000000] text-white p-4 shadow-xl border border-white/15 cursor-pointer active:scale-98 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold tracking-widest">VISA</span>
+            <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full">副卡 · 无上限</span>
           </div>
-          <span class="text-[11px] bg-white/10 px-2.5 py-0.5 rounded-full">专属年年</span>
+          <p class="text-[10px] text-gray-400 mt-0.5">Infinite</p>
+          <p class="text-xs font-semibold tracking-wider mt-6">KIM TAEHYUNG · •••• 1230</p>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] text-white p-4 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold tracking-widest">VISA</span>
+            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">联名卡</span>
+          </div>
+          <p class="text-[10px] text-blue-100 mt-0.5">Signature</p>
+          <p class="text-xs font-semibold tracking-wider mt-6">KIM TAEHYUNG · •••• 0613</p>
         </div>
       </div>
 
-      <p class="text-xs font-bold text-gray-500">黑卡消费账单</p>
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-xs font-bold text-gray-600">最近刷卡与购物记录 (${state.orders.length})</span>
+      </div>
+
       <div class="bg-white rounded-2xl divide-y divide-gray-100 shadow-sm">
         ${state.orders.map(o => `
-          <div class="p-3.5 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold">${o.item}</p>
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-gray-900 truncate">${o.item}</p>
               <p class="text-[10px] text-gray-400 mt-0.5">${o.card} · ${o.date}</p>
             </div>
-            <span class="text-xs font-bold">-¥${o.price.toFixed(2)}</span>
+            <span class="text-xs font-extrabold text-gray-900 shrink-0">-¥${Number(o.price).toFixed(2)}</span>
           </div>
         `).join('')}
       </div>
@@ -3882,16 +3974,172 @@ function renderWalletApp(container) {
   `;
 }
 
+const PRESET_SONGS = [
+  { title: 'Slow Dancing (Acoustic)', artist: 'V · Layover', cover: 'image_d038ba.jpg', lyrics: 'Maybe it’s just a slow dance… 耳机里传来他低沉温柔的气声。' },
+  { title: 'Winter Bear', artist: 'V · SoundCloud', cover: 'image_5e69da.jpg', lyrics: 'She looks like a blue parrot… 深夜听这首最容易安静下来。' },
+  { title: 'Sweet Night', artist: 'V · Itaewon Class OST', cover: 'image_1fb3a5.jpg', lyrics: 'I’m in my room… 陪你度过每一个睡不着的夜晚。' },
+  { title: 'For Us', artist: 'V · Layover', cover: 'image_d038ba.jpg', lyrics: 'I’m still here waiting for you… 哪怕隔着城市和时差。' }
+];
+
+let currentSongIdx = 0;
+let isSongPlaying = false;
+let songProgress = 34;
+let songTimer = null;
+let customAudioObjectUrl = null;
+
+function getAllSongs() {
+  return PRESET_SONGS.concat(state.customSongs || []);
+}
+
+function renderMusicApp(container) {
+  clearInterval(songTimer);
+  const songs = getAllSongs();
+  const song = songs[currentSongIdx % songs.length];
+
+  container.innerHTML = `
+    <div class="flex-1 min-h-0 bg-gradient-to-b from-[#2b1e28] via-[#17131a] to-[#0c0b0e] text-white p-4 overflow-y-auto no-scrollbar flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-gray-300 font-semibold">🎵 正在播放</span>
+        <label class="bg-white/15 hover:bg-white/25 text-[10px] font-bold px-2.5 py-1 rounded-full cursor-pointer">
+          <span>+ 导入本地音频</span>
+          <input type="file" accept="audio/*" class="hidden" onchange="importLocalAudioTrack(this)" />
+        </label>
+      </div>
+
+      <div class="my-3 flex flex-col items-center text-center">
+        <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-white/15 shadow-2xl ${isSongPlaying ? 'vinyl-spinning' : ''} flex items-center justify-center bg-white/10">
+          <img src="${song.cover || state.images.vinylCover}" class="w-full h-full object-cover" alt="${song.title}" onerror="handleMediaFallback(this, '♪')" />
+        </div>
+        <h3 class="text-base font-bold mt-3">${song.title}</h3>
+        <p class="text-xs text-gray-400">${song.artist}</p>
+        <p class="text-[11px] text-pink-200/85 italic mt-1.5 px-3">${song.lyrics}</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+            <div id="music-bar" class="h-full bg-[#FF2D55] transition-all duration-500" style="width:${songProgress}%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+            <span>01:12</span>
+            <span>03:07</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-7">
+          <button onclick="prevTrack()" class="text-xl text-gray-300 active:scale-90">⏮</button>
+          <button onclick="togglePlayTrack()" class="w-14 h-14 rounded-full bg-[#FF2D55] text-white text-xl flex items-center justify-center shadow-lg active:scale-95 transition">
+            ${isSongPlaying ? '❚❚' : '▶'}
+          </button>
+          <button onclick="nextTrack()" class="text-xl text-gray-300 active:scale-90">⏭</button>
+        </div>
+
+        <button onclick="shareSongSyncWithKth()" class="w-full py-2 rounded-2xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-pink-200 transition">
+          🎧 同步这首歌给 kth（问他是不是也在听）
+        </button>
+
+        <div class="space-y-1 pt-1">
+          ${songs.map((s, idx) => `
+            <div onclick="selectTrack(${idx})" class="px-3 py-2 rounded-xl flex items-center justify-between text-xs cursor-pointer ${idx === currentSongIdx ? 'bg-white/15 font-bold text-white' : 'text-gray-400 hover:bg-white/5'}">
+              <span class="truncate">${s.title}</span>
+              <span class="text-[10px] shrink-0 ml-2">${s.artist}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <audio id="local-audio-element" class="hidden"></audio>
+    </div>
+  `;
+
+  if (isSongPlaying) {
+    startMusicProgressLoop();
+  }
+}
+
+function importLocalAudioTrack(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  if (customAudioObjectUrl) URL.revokeObjectURL(customAudioObjectUrl);
+  customAudioObjectUrl = URL.createObjectURL(file);
+  const cleanTitle = file.name.replace(/\.[^.]+$/, '');
+  state.customSongs.push({
+    title: cleanTitle,
+    artist: '本机音频文件',
+    cover: state.images.vinylCover,
+    lyrics: '正在播放你导入的私人音频片段…',
+    audioUrl: customAudioObjectUrl
+  });
+  currentSongIdx = getAllSongs().length - 1;
+  isSongPlaying = true;
+  persistState();
+  renderMusicApp(document.getElementById('screen-viewport'));
+  const aud = document.getElementById('local-audio-element');
+  if (aud) {
+    aud.src = customAudioObjectUrl;
+    aud.play().catch(() => {});
+  }
+}
+
+function startMusicProgressLoop() {
+  clearInterval(songTimer);
+  songTimer = setInterval(() => {
+    songProgress = songProgress >= 100 ? 0 : songProgress + 2;
+    const bar = document.getElementById('music-bar');
+    if (bar) bar.style.width = songProgress + '%';
+  }, 1000);
+}
+
+function togglePlayTrack() {
+  isSongPlaying = !isSongPlaying;
+  const aud = document.getElementById('local-audio-element');
+  const song = getAllSongs()[currentSongIdx % getAllSongs().length];
+  if (aud && song.audioUrl) {
+    if (isSongPlaying) aud.play().catch(() => {});
+    else aud.pause();
+  }
+  renderMusicApp(document.getElementById('screen-viewport'));
+}
+
+function selectTrack(idx) {
+  currentSongIdx = idx;
+  songProgress = 12;
+  isSongPlaying = true;
+  renderMusicApp(document.getElementById('screen-viewport'));
+}
+
+function prevTrack() {
+  const len = getAllSongs().length;
+  currentSongIdx = (currentSongIdx - 1 + len) % len;
+  songProgress = 10;
+  isSongPlaying = true;
+  renderMusicApp(document.getElementById('screen-viewport'));
+}
+
+function nextTrack() {
+  const len = getAllSongs().length;
+  currentSongIdx = (currentSongIdx + 1) % len;
+  songProgress = 10;
+  isSongPlaying = true;
+  renderMusicApp(document.getElementById('screen-viewport'));
+}
+
+function shareSongSyncWithKth() {
+  const song = getAllSongs()[currentSongIdx % getAllSongs().length];
+  recordContext(`正在听《${song.title}》，问kth是不是也在听这首`);
+  pushKthSecretMessage(`我现在正在听《${song.title}》，你也在听吗？`, 'music_sync');
+}
+
 /**
  * ============================================================================
- * 8. 灵动岛控制台：DeepSeek API 测试 / 图片替换 / 存档导出导入
+ * 9. 灵动岛控制台：DeepSeek API 设置 + 本机图片替换 + JSON 存档导出/导入
  * ============================================================================
  */
 function openControlCenter() {
-  document.getElementById('input-ds-url').value = state.apiConfig.endpoint;
-  document.getElementById('input-ds-key').value = state.apiConfig.apiKey;
-  document.getElementById('input-ds-model').value = state.apiConfig.model;
-  document.getElementById('input-passcode').value = state.passcode;
+  document.getElementById('input-ds-url').value = state.apiConfig.endpoint || 'https://api.deepseek.com/chat/completions';
+  document.getElementById('input-ds-key').value = state.apiConfig.apiKey || '';
+  document.getElementById('input-ds-model').value = state.apiConfig.model || 'deepseek-chat';
+  document.getElementById('input-passcode').value = state.passcode || '1230';
   document.getElementById('ds-test-result').classList.add('hidden');
   document.getElementById('control-modal').classList.remove('hidden');
 }
@@ -3904,111 +4152,134 @@ function saveControlSettings() {
   state.apiConfig.endpoint = document.getElementById('input-ds-url').value.trim() || 'https://api.deepseek.com/chat/completions';
   state.apiConfig.apiKey = document.getElementById('input-ds-key').value.trim();
   state.apiConfig.model = document.getElementById('input-ds-model').value.trim() || 'deepseek-chat';
-  const code = document.getElementById('input-passcode').value.trim();
-  if (/^\d{4}$/.test(code)) state.passcode = code;
-
+  const pass = document.getElementById('input-passcode').value.trim();
+  if (/^\d{4}$/.test(pass)) {
+    state.passcode = pass;
+  }
   persistState();
-  refreshDynamicIsland();
+  refreshDeepSeekIndicator();
   closeControlCenter();
   renderCurrentScreen();
 }
 
-function refreshDynamicIsland() {
-  const connected = Boolean(state.apiConfig.apiKey);
-  document.getElementById('ds-dot').className = `w-2 h-2 rounded-full ${connected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
-  document.getElementById('ds-status-label').innerText = connected ? 'DeepSeek Chat 已直连' : 'DeepSeek 未连 · 点此配置';
+function refreshDeepSeekIndicator() {
+  const dot = document.getElementById('ds-dot');
+  const label = document.getElementById('ds-status-label');
+  if (state.apiConfig.apiKey && state.apiConfig.apiKey.trim()) {
+    dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+    label.innerText = `DeepSeek 已连 · ${state.apiConfig.model || 'deepseek-chat'}`;
+  } else {
+    dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+    label.innerText = 'DeepSeek 未连 · 点此配置';
+  }
 }
 
 async function testDeepSeekConnection() {
-  const resBox = document.getElementById('ds-test-result');
-  const key = document.getElementById('input-ds-key').value.trim();
-  const url = document.getElementById('input-ds-url').value.trim() || 'https://api.deepseek.com/chat/completions';
+  const endpoint = document.getElementById('input-ds-url').value.trim() || 'https://api.deepseek.com/chat/completions';
+  const apiKey = document.getElementById('input-ds-key').value.trim();
   const model = document.getElementById('input-ds-model').value.trim() || 'deepseek-chat';
+  const resBox = document.getElementById('ds-test-result');
+  const btn = document.getElementById('ds-test-btn');
 
   resBox.classList.remove('hidden');
-  if (!key) {
-    resBox.innerHTML = `<span class="text-amber-300">未填写 API Key，当前将使用内置金泰亨人设剧本模式。</span>`;
+  if (!apiKey) {
+    resBox.className = 'text-[11px] rounded-xl p-2 bg-amber-500/15 text-amber-200';
+    resBox.innerText = '⚠️ 未填写 API Key。当前使用内置剧本引擎，填入 sk- 开头的 Key 后可直连 DeepSeek。';
     return;
   }
-  resBox.innerHTML = `<span class="text-gray-300">正在连接 DeepSeek (${model})...</span>`;
+
+  btn.innerText = '测试中...';
+  resBox.className = 'text-[11px] rounded-xl p-2 bg-white/10 text-gray-200';
+  resBox.innerText = '正在向 DeepSeek 发起测试请求...';
 
   try {
-    const r = await fetch(url, {
+    const r = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
       body: JSON.stringify({
         model,
-        messages: [
-          { role: 'system', content: '你是金泰亨，用一句自然流畅的中文回复年年测试连接。' },
-          { role: 'user', content: '测试一下，听得到吗？' }
-        ],
-        max_tokens: 60
+        messages: [{ role: 'user', content: '用一句话回复：连接成功' }],
+        max_tokens: 25
       })
     });
-    const d = await r.json();
-    const txt = d?.choices?.[0]?.message?.content;
-    if (txt) {
-      resBox.innerHTML = `<span class="text-emerald-400 font-bold">✓ 连接成功：</span>${txt}`;
-    } else {
-      throw new Error(d?.error?.message || '返回为空');
-    }
+    const data = await r.json();
+    if (!r.ok) throw new Error(data?.error?.message || `HTTP ${r.status}`);
+    const reply = data?.choices?.[0]?.message?.content || 'OK';
+    resBox.className = 'text-[11px] rounded-xl p-2 bg-emerald-500/20 text-emerald-300';
+    resBox.innerText = `✅ 连接成功！模型回复：${reply}`;
   } catch (e) {
-    resBox.innerHTML = `<span class="text-red-400 font-bold">✕ 连接失败：</span>${e.message}`;
+    resBox.className = 'text-[11px] rounded-xl p-2 bg-red-500/20 text-red-300';
+    resBox.innerText = `❌ 连接失败：${e.message}`;
+  } finally {
+    btn.innerText = '测试连接';
   }
 }
 
-function uploadImageSlot(slotKey, input) {
-  const file = input.files?.[0];
+function uploadImageSlot(slotKey, inputEl) {
+  const file = inputEl.files?.[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     state.images[slotKey] = reader.result;
-    if (slotKey === 'weverseMainImg') state.images.liveBg = reader.result;
     persistState();
-    alert(`已将本地图片替换到 [${slotKey}] 并永久保存！`);
-    renderCurrentScreen();
+    alert(`已替换「${slotKey}」图片，关闭设置后立即生效！`);
   };
   reader.readAsDataURL(file);
 }
 
 function exportSaveJson() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `kth_secret_lover_backup_20261216.json`;
+  a.href = url;
+  a.download = `kth-secret-lover-save-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
+  URL.revokeObjectURL(url);
 }
 
-function importSaveJson(input) {
-  const file = input.files?.[0];
+function importSaveJson(inputEl) {
+  const file = inputEl.files?.[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     try {
-      const obj = JSON.parse(reader.result);
-      state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), obj);
+      const parsed = JSON.parse(reader.result);
+      state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      state.images = Object.assign({}, PROVIDED_ORIGINAL_IMAGES, parsed.images || {});
       persistState();
-      refreshDynamicIsland();
+      refreshDeepSeekIndicator();
       closeControlCenter();
       renderCurrentScreen();
-      alert('存档还原成功！');
+      alert('存档导入成功！');
     } catch (e) {
-      alert('存档文件格式无效');
+      alert('存档文件格式无效：' + e.message);
     }
   };
   reader.readAsText(file);
 }
 
 function resetSaveData() {
-  if (!confirm('确定要清空所有对话、推特和图片设置，恢复默认初始状态吗？')) return;
+  if (!confirm('确定要清空当前聊天、发帖、购物车、约会和相册记录并恢复初始存档吗？')) return;
   localStorage.removeItem(STORAGE_KEY);
-  state = loadSavedState();
-  refreshDynamicIsland();
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  state.images = Object.assign({}, PROVIDED_ORIGINAL_IMAGES);
+  state.album = PROVIDED_ALBUM_ORIGINALS.slice();
+  state.tweets = buildInitial105Tweets();
+  persistState();
+  refreshDeepSeekIndicator();
   closeControlCenter();
   renderCurrentScreen();
 }
 
-refreshDynamicIsland();
+/**
+ * ============================================================================
+ * 10. 初始化启动
+ * ============================================================================
+ */
+refreshDeepSeekIndicator();
 renderCurrentScreen();
 </script>
 </body>
